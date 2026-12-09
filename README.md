@@ -2,7 +2,7 @@
 
 Welcome to the official repository for **Dave's Linux Labs**. This repository contains the complete hands-on lab documents, guides, and companion shell scripts featured across the YouTube channel.
 
-New here? Consider starting with the following labs:
+New here? Consider starting with the following lab:
 
 * 📁 **[20-linux-analysis-commands](./linux-commands/20-linux-analysis-commands/)** — Core Linux commands for system analysis and auditing.
 

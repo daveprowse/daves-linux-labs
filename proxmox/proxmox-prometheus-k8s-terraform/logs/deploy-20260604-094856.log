@@ -1,0 +1,1263 @@
+
+[0;34m════════════════════════════════════════════════════════════[0m
+[0;34mInfrastructure Deployment Started[0m
+[0;34m════════════════════════════════════════════════════════════[0m
+
+Log file: /home/dpro/code/git/virtualization/proxmox/proxmox-prometheus-k8s-terraform/logs/deploy-20260604-094856.log
+Timestamp: Thu Jun  4 09:48:56 AM EDT 2026
+
+
+[0;34m════════════════════════════════════════════════════════════[0m
+[0;34mChecking Prerequisites[0m
+[0;34m════════════════════════════════════════════════════════════[0m
+
+[0;32m✅ Terraform found: Terraform v1.15.4[0m
+[0;32m✅ Ansible found: ansible [core 2.16.3][0m
+[0;32m✅ terraform.tfvars found[0m
+[0;32m✅ Cloud-init files found[0m
+
+
+[0;34m════════════════════════════════════════════════════════════[0m
+[0;34mPhase 1: Creating VMs with Terraform[0m
+[0;34m════════════════════════════════════════════════════════════[0m
+
+Initializing Terraform...
+[0m[1mInitializing provider plugins found in the configuration...[0m
+- Reusing previous version of bpg/proxmox from the dependency lock file
+- Using previously-installed bpg/proxmox v0.89.1
+
+[0m[1mInitializing the backend...[0m
+
+[0m[1mInitializing provider plugins found in the state...[0m
+
+
+[0m[1m[32mTerraform has been successfully initialized![0m[32m[0m
+[0m[32m
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.[0m
+[0;32m✅ Terraform initialized[0m
+
+Running terraform plan...
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  [32m+[0m create[0m
+
+Terraform will perform the following actions:
+
+[1m  # proxmox_virtual_environment_download_file.ubuntu_cloud_image[0m will be created
+[0m  [32m+[0m[0m resource "proxmox_virtual_environment_download_file" "ubuntu_cloud_image" {
+      [32m+[0m[0m content_type        = "iso"
+      [32m+[0m[0m datastore_id        = "local"
+      [32m+[0m[0m file_name           = (known after apply)
+      [32m+[0m[0m id                  = (known after apply)
+      [32m+[0m[0m node_name           = "parallax"
+      [32m+[0m[0m overwrite           = true
+      [32m+[0m[0m overwrite_unmanaged = true
+      [32m+[0m[0m size                = (known after apply)
+      [32m+[0m[0m upload_timeout      = 600
+      [32m+[0m[0m url                 = "https://cloud-images.ubuntu.com/noble/current/noble-server-cloudimg-amd64.img"
+      [32m+[0m[0m verify              = true
+    }
+
+[1m  # proxmox_virtual_environment_file.cloud_init_controller[0m will be created
+[0m  [32m+[0m[0m resource "proxmox_virtual_environment_file" "cloud_init_controller" {
+      [32m+[0m[0m content_type           = "snippets"
+      [32m+[0m[0m datastore_id           = "local"
+      [32m+[0m[0m file_modification_date = (known after apply)
+      [32m+[0m[0m file_name              = (known after apply)
+      [32m+[0m[0m file_size              = (known after apply)
+      [32m+[0m[0m file_tag               = (known after apply)
+      [32m+[0m[0m id                     = (known after apply)
+      [32m+[0m[0m node_name              = "parallax"
+      [32m+[0m[0m overwrite              = true
+      [32m+[0m[0m timeout_upload         = 1800
+
+      [32m+[0m[0m source_raw {
+          [32m+[0m[0m data      = (sensitive value)
+          [32m+[0m[0m file_name = "cloud-init-controller.yaml"
+          [32m+[0m[0m resize    = 0
+        }
+    }
+
+[1m  # proxmox_virtual_environment_file.cloud_init_prom1[0m will be created
+[0m  [32m+[0m[0m resource "proxmox_virtual_environment_file" "cloud_init_prom1" {
+      [32m+[0m[0m content_type           = "snippets"
+      [32m+[0m[0m datastore_id           = "local"
+      [32m+[0m[0m file_modification_date = (known after apply)
+      [32m+[0m[0m file_name              = (known after apply)
+      [32m+[0m[0m file_size              = (known after apply)
+      [32m+[0m[0m file_tag               = (known after apply)
+      [32m+[0m[0m id                     = (known after apply)
+      [32m+[0m[0m node_name              = "parallax"
+      [32m+[0m[0m overwrite              = true
+      [32m+[0m[0m timeout_upload         = 1800
+
+      [32m+[0m[0m source_raw {
+          [32m+[0m[0m data      = (sensitive value)
+          [32m+[0m[0m file_name = "cloud-init-prom1.yaml"
+          [32m+[0m[0m resize    = 0
+        }
+    }
+
+[1m  # proxmox_virtual_environment_file.cloud_init_prom2[0m will be created
+[0m  [32m+[0m[0m resource "proxmox_virtual_environment_file" "cloud_init_prom2" {
+      [32m+[0m[0m content_type           = "snippets"
+      [32m+[0m[0m datastore_id           = "local"
+      [32m+[0m[0m file_modification_date = (known after apply)
+      [32m+[0m[0m file_name              = (known after apply)
+      [32m+[0m[0m file_size              = (known after apply)
+      [32m+[0m[0m file_tag               = (known after apply)
+      [32m+[0m[0m id                     = (known after apply)
+      [32m+[0m[0m node_name              = "parallax"
+      [32m+[0m[0m overwrite              = true
+      [32m+[0m[0m timeout_upload         = 1800
+
+      [32m+[0m[0m source_raw {
+          [32m+[0m[0m data      = (sensitive value)
+          [32m+[0m[0m file_name = "cloud-init-prom2.yaml"
+          [32m+[0m[0m resize    = 0
+        }
+    }
+
+[1m  # proxmox_virtual_environment_file.cloud_init_worker1[0m will be created
+[0m  [32m+[0m[0m resource "proxmox_virtual_environment_file" "cloud_init_worker1" {
+      [32m+[0m[0m content_type           = "snippets"
+      [32m+[0m[0m datastore_id           = "local"
+      [32m+[0m[0m file_modification_date = (known after apply)
+      [32m+[0m[0m file_name              = (known after apply)
+      [32m+[0m[0m file_size              = (known after apply)
+      [32m+[0m[0m file_tag               = (known after apply)
+      [32m+[0m[0m id                     = (known after apply)
+      [32m+[0m[0m node_name              = "parallax"
+      [32m+[0m[0m overwrite              = true
+      [32m+[0m[0m timeout_upload         = 1800
+
+      [32m+[0m[0m source_raw {
+          [32m+[0m[0m data      = (sensitive value)
+          [32m+[0m[0m file_name = "cloud-init-worker1.yaml"
+          [32m+[0m[0m resize    = 0
+        }
+    }
+
+[1m  # proxmox_virtual_environment_file.cloud_init_worker2[0m will be created
+[0m  [32m+[0m[0m resource "proxmox_virtual_environment_file" "cloud_init_worker2" {
+      [32m+[0m[0m content_type           = "snippets"
+      [32m+[0m[0m datastore_id           = "local"
+      [32m+[0m[0m file_modification_date = (known after apply)
+      [32m+[0m[0m file_name              = (known after apply)
+      [32m+[0m[0m file_size              = (known after apply)
+      [32m+[0m[0m file_tag               = (known after apply)
+      [32m+[0m[0m id                     = (known after apply)
+      [32m+[0m[0m node_name              = "parallax"
+      [32m+[0m[0m overwrite              = true
+      [32m+[0m[0m timeout_upload         = 1800
+
+      [32m+[0m[0m source_raw {
+          [32m+[0m[0m data      = (sensitive value)
+          [32m+[0m[0m file_name = "cloud-init-worker2.yaml"
+          [32m+[0m[0m resize    = 0
+        }
+    }
+
+[1m  # proxmox_virtual_environment_vm.controller[0m will be created
+[0m  [32m+[0m[0m resource "proxmox_virtual_environment_vm" "controller" {
+      [32m+[0m[0m acpi                                 = true
+      [32m+[0m[0m bios                                 = "seabios"
+      [32m+[0m[0m boot_order                           = (known after apply)
+      [32m+[0m[0m delete_unreferenced_disks_on_destroy = true
+      [32m+[0m[0m description                          = "MicroK8s Controller Node"
+      [32m+[0m[0m id                                   = (known after apply)
+      [32m+[0m[0m ipv4_addresses                       = (known after apply)
+      [32m+[0m[0m ipv6_addresses                       = (known after apply)
+      [32m+[0m[0m keyboard_layout                      = "en-us"
+      [32m+[0m[0m mac_addresses                        = (known after apply)
+      [32m+[0m[0m migrate                              = false
+      [32m+[0m[0m name                                 = "microk8s-controller-10.42.88.120"
+      [32m+[0m[0m network_interface_names              = (known after apply)
+      [32m+[0m[0m node_name                            = "parallax"
+      [32m+[0m[0m on_boot                              = true
+      [32m+[0m[0m protection                           = false
+      [32m+[0m[0m purge_on_destroy                     = true
+      [32m+[0m[0m reboot                               = false
+      [32m+[0m[0m reboot_after_update                  = true
+      [32m+[0m[0m scsi_hardware                        = "virtio-scsi-pci"
+      [32m+[0m[0m started                              = true
+      [32m+[0m[0m stop_on_destroy                      = false
+      [32m+[0m[0m tablet_device                        = true
+      [32m+[0m[0m template                             = false
+      [32m+[0m[0m timeout_clone                        = 1800
+      [32m+[0m[0m timeout_create                       = 1800
+      [32m+[0m[0m timeout_migrate                      = 1800
+      [32m+[0m[0m timeout_move_disk                    = 1800
+      [32m+[0m[0m timeout_reboot                       = 1800
+      [32m+[0m[0m timeout_shutdown_vm                  = 1800
+      [32m+[0m[0m timeout_start_vm                     = 1800
+      [32m+[0m[0m timeout_stop_vm                      = 300
+      [32m+[0m[0m vm_id                                = 2120
+
+      [32m+[0m[0m agent {
+          [32m+[0m[0m enabled = true
+          [32m+[0m[0m timeout = "15m"
+          [32m+[0m[0m trim    = false
+          [32m+[0m[0m type    = "virtio"
+        }
+
+      [32m+[0m[0m cpu {
+          [32m+[0m[0m cores      = 8
+          [32m+[0m[0m hotplugged = 0
+          [32m+[0m[0m limit      = 0
+          [32m+[0m[0m numa       = false
+          [32m+[0m[0m sockets    = 1
+          [32m+[0m[0m type       = "host"
+          [32m+[0m[0m units      = (known after apply)
+        }
+
+      [32m+[0m[0m disk {
+          [32m+[0m[0m aio               = "io_uring"
+          [32m+[0m[0m backup            = true
+          [32m+[0m[0m cache             = "none"
+          [32m+[0m[0m datastore_id      = "local-zfs"
+          [32m+[0m[0m discard           = "on"
+          [32m+[0m[0m file_format       = (known after apply)
+          [32m+[0m[0m file_id           = (known after apply)
+          [32m+[0m[0m interface         = "scsi0"
+          [32m+[0m[0m iothread          = false
+          [32m+[0m[0m path_in_datastore = (known after apply)
+          [32m+[0m[0m replicate         = true
+          [32m+[0m[0m size              = 32
+          [32m+[0m[0m ssd               = true
+        }
+
+      [32m+[0m[0m initialization {
+          [32m+[0m[0m datastore_id         = "local-zfs"
+          [32m+[0m[0m file_format          = (known after apply)
+          [32m+[0m[0m meta_data_file_id    = (known after apply)
+          [32m+[0m[0m network_data_file_id = (known after apply)
+          [32m+[0m[0m type                 = (known after apply)
+          [32m+[0m[0m user_data_file_id    = (known after apply)
+          [32m+[0m[0m vendor_data_file_id  = (known after apply)
+
+          [32m+[0m[0m ip_config {
+              [32m+[0m[0m ipv4 {
+                  [32m+[0m[0m address = "10.42.88.120/16"
+                  [32m+[0m[0m gateway = "10.42.0.1"
+                }
+            }
+        }
+
+      [32m+[0m[0m memory {
+          [32m+[0m[0m dedicated      = 16384
+          [32m+[0m[0m floating       = 0
+          [32m+[0m[0m keep_hugepages = false
+          [32m+[0m[0m shared         = 0
+        }
+
+      [32m+[0m[0m network_device {
+          [32m+[0m[0m bridge      = "vmbr2"
+          [32m+[0m[0m enabled     = true
+          [32m+[0m[0m firewall    = false
+          [32m+[0m[0m mac_address = (known after apply)
+          [32m+[0m[0m model       = "virtio"
+          [32m+[0m[0m mtu         = 0
+          [32m+[0m[0m queues      = 0
+          [32m+[0m[0m rate_limit  = 0
+          [32m+[0m[0m vlan_id     = 0
+        }
+
+      [32m+[0m[0m operating_system {
+          [32m+[0m[0m type = "l26"
+        }
+
+      [32m+[0m[0m serial_device {
+          [32m+[0m[0m device = "socket"
+        }
+
+      [32m+[0m[0m vga (known after apply)
+    }
+
+[1m  # proxmox_virtual_environment_vm.prom1[0m will be created
+[0m  [32m+[0m[0m resource "proxmox_virtual_environment_vm" "prom1" {
+      [32m+[0m[0m acpi                                 = true
+      [32m+[0m[0m bios                                 = "seabios"
+      [32m+[0m[0m boot_order                           = (known after apply)
+      [32m+[0m[0m delete_unreferenced_disks_on_destroy = true
+      [32m+[0m[0m description                          = "Standalone Ubuntu Server - prom1"
+      [32m+[0m[0m id                                   = (known after apply)
+      [32m+[0m[0m ipv4_addresses                       = (known after apply)
+      [32m+[0m[0m ipv6_addresses                       = (known after apply)
+      [32m+[0m[0m keyboard_layout                      = "en-us"
+      [32m+[0m[0m mac_addresses                        = (known after apply)
+      [32m+[0m[0m migrate                              = false
+      [32m+[0m[0m name                                 = "PROM1-10.42.88.1"
+      [32m+[0m[0m network_interface_names              = (known after apply)
+      [32m+[0m[0m node_name                            = "parallax"
+      [32m+[0m[0m on_boot                              = true
+      [32m+[0m[0m protection                           = false
+      [32m+[0m[0m purge_on_destroy                     = true
+      [32m+[0m[0m reboot                               = false
+      [32m+[0m[0m reboot_after_update                  = true
+      [32m+[0m[0m scsi_hardware                        = "virtio-scsi-pci"
+      [32m+[0m[0m started                              = true
+      [32m+[0m[0m stop_on_destroy                      = false
+      [32m+[0m[0m tablet_device                        = true
+      [32m+[0m[0m template                             = false
+      [32m+[0m[0m timeout_clone                        = 1800
+      [32m+[0m[0m timeout_create                       = 1800
+      [32m+[0m[0m timeout_migrate                      = 1800
+      [32m+[0m[0m timeout_move_disk                    = 1800
+      [32m+[0m[0m timeout_reboot                       = 1800
+      [32m+[0m[0m timeout_shutdown_vm                  = 1800
+      [32m+[0m[0m timeout_start_vm                     = 1800
+      [32m+[0m[0m timeout_stop_vm                      = 300
+      [32m+[0m[0m vm_id                                = 2101
+
+      [32m+[0m[0m agent {
+          [32m+[0m[0m enabled = true
+          [32m+[0m[0m timeout = "15m"
+          [32m+[0m[0m trim    = false
+          [32m+[0m[0m type    = "virtio"
+        }
+
+      [32m+[0m[0m cpu {
+          [32m+[0m[0m cores      = 4
+          [32m+[0m[0m hotplugged = 0
+          [32m+[0m[0m limit      = 0
+          [32m+[0m[0m numa       = false
+          [32m+[0m[0m sockets    = 1
+          [32m+[0m[0m type       = "host"
+          [32m+[0m[0m units      = (known after apply)
+        }
+
+      [32m+[0m[0m disk {
+          [32m+[0m[0m aio               = "io_uring"
+          [32m+[0m[0m backup            = true
+          [32m+[0m[0m cache             = "none"
+          [32m+[0m[0m datastore_id      = "local-zfs"
+          [32m+[0m[0m discard           = "on"
+          [32m+[0m[0m file_format       = (known after apply)
+          [32m+[0m[0m file_id           = (known after apply)
+          [32m+[0m[0m interface         = "scsi0"
+          [32m+[0m[0m iothread          = false
+          [32m+[0m[0m path_in_datastore = (known after apply)
+          [32m+[0m[0m replicate         = true
+          [32m+[0m[0m size              = 32
+          [32m+[0m[0m ssd               = true
+        }
+
+      [32m+[0m[0m initialization {
+          [32m+[0m[0m datastore_id         = "local-zfs"
+          [32m+[0m[0m file_format          = (known after apply)
+          [32m+[0m[0m meta_data_file_id    = (known after apply)
+          [32m+[0m[0m network_data_file_id = (known after apply)
+          [32m+[0m[0m type                 = (known after apply)
+          [32m+[0m[0m user_data_file_id    = (known after apply)
+          [32m+[0m[0m vendor_data_file_id  = (known after apply)
+
+          [32m+[0m[0m ip_config {
+              [32m+[0m[0m ipv4 {
+                  [32m+[0m[0m address = "10.42.88.1/16"
+                  [32m+[0m[0m gateway = "10.42.0.1"
+                }
+            }
+        }
+
+      [32m+[0m[0m memory {
+          [32m+[0m[0m dedicated      = 8192
+          [32m+[0m[0m floating       = 0
+          [32m+[0m[0m keep_hugepages = false
+          [32m+[0m[0m shared         = 0
+        }
+
+      [32m+[0m[0m network_device {
+          [32m+[0m[0m bridge      = "vmbr2"
+          [32m+[0m[0m enabled     = true
+          [32m+[0m[0m firewall    = false
+          [32m+[0m[0m mac_address = (known after apply)
+          [32m+[0m[0m model       = "virtio"
+          [32m+[0m[0m mtu         = 0
+          [32m+[0m[0m queues      = 0
+          [32m+[0m[0m rate_limit  = 0
+          [32m+[0m[0m vlan_id     = 0
+        }
+
+      [32m+[0m[0m operating_system {
+          [32m+[0m[0m type = "l26"
+        }
+
+      [32m+[0m[0m serial_device {
+          [32m+[0m[0m device = "socket"
+        }
+
+      [32m+[0m[0m vga (known after apply)
+    }
+
+[1m  # proxmox_virtual_environment_vm.prom2[0m will be created
+[0m  [32m+[0m[0m resource "proxmox_virtual_environment_vm" "prom2" {
+      [32m+[0m[0m acpi                                 = true
+      [32m+[0m[0m bios                                 = "seabios"
+      [32m+[0m[0m boot_order                           = (known after apply)
+      [32m+[0m[0m delete_unreferenced_disks_on_destroy = true
+      [32m+[0m[0m description                          = "Standalone Ubuntu Server - prom2"
+      [32m+[0m[0m id                                   = (known after apply)
+      [32m+[0m[0m ipv4_addresses                       = (known after apply)
+      [32m+[0m[0m ipv6_addresses                       = (known after apply)
+      [32m+[0m[0m keyboard_layout                      = "en-us"
+      [32m+[0m[0m mac_addresses                        = (known after apply)
+      [32m+[0m[0m migrate                              = false
+      [32m+[0m[0m name                                 = "PROM2-10.42.88.2"
+      [32m+[0m[0m network_interface_names              = (known after apply)
+      [32m+[0m[0m node_name                            = "parallax"
+      [32m+[0m[0m on_boot                              = true
+      [32m+[0m[0m protection                           = false
+      [32m+[0m[0m purge_on_destroy                     = true
+      [32m+[0m[0m reboot                               = false
+      [32m+[0m[0m reboot_after_update                  = true
+      [32m+[0m[0m scsi_hardware                        = "virtio-scsi-pci"
+      [32m+[0m[0m started                              = true
+      [32m+[0m[0m stop_on_destroy                      = false
+      [32m+[0m[0m tablet_device                        = true
+      [32m+[0m[0m template                             = false
+      [32m+[0m[0m timeout_clone                        = 1800
+      [32m+[0m[0m timeout_create                       = 1800
+      [32m+[0m[0m timeout_migrate                      = 1800
+      [32m+[0m[0m timeout_move_disk                    = 1800
+      [32m+[0m[0m timeout_reboot                       = 1800
+      [32m+[0m[0m timeout_shutdown_vm                  = 1800
+      [32m+[0m[0m timeout_start_vm                     = 1800
+      [32m+[0m[0m timeout_stop_vm                      = 300
+      [32m+[0m[0m vm_id                                = 2102
+
+      [32m+[0m[0m agent {
+          [32m+[0m[0m enabled = true
+          [32m+[0m[0m timeout = "15m"
+          [32m+[0m[0m trim    = false
+          [32m+[0m[0m type    = "virtio"
+        }
+
+      [32m+[0m[0m cpu {
+          [32m+[0m[0m cores      = 4
+          [32m+[0m[0m hotplugged = 0
+          [32m+[0m[0m limit      = 0
+          [32m+[0m[0m numa       = false
+          [32m+[0m[0m sockets    = 1
+          [32m+[0m[0m type       = "host"
+          [32m+[0m[0m units      = (known after apply)
+        }
+
+      [32m+[0m[0m disk {
+          [32m+[0m[0m aio               = "io_uring"
+          [32m+[0m[0m backup            = true
+          [32m+[0m[0m cache             = "none"
+          [32m+[0m[0m datastore_id      = "local-zfs"
+          [32m+[0m[0m discard           = "on"
+          [32m+[0m[0m file_format       = (known after apply)
+          [32m+[0m[0m file_id           = (known after apply)
+          [32m+[0m[0m interface         = "scsi0"
+          [32m+[0m[0m iothread          = false
+          [32m+[0m[0m path_in_datastore = (known after apply)
+          [32m+[0m[0m replicate         = true
+          [32m+[0m[0m size              = 32
+          [32m+[0m[0m ssd               = true
+        }
+
+      [32m+[0m[0m initialization {
+          [32m+[0m[0m datastore_id         = "local-zfs"
+          [32m+[0m[0m file_format          = (known after apply)
+          [32m+[0m[0m meta_data_file_id    = (known after apply)
+          [32m+[0m[0m network_data_file_id = (known after apply)
+          [32m+[0m[0m type                 = (known after apply)
+          [32m+[0m[0m user_data_file_id    = (known after apply)
+          [32m+[0m[0m vendor_data_file_id  = (known after apply)
+
+          [32m+[0m[0m ip_config {
+              [32m+[0m[0m ipv4 {
+                  [32m+[0m[0m address = "10.42.88.2/16"
+                  [32m+[0m[0m gateway = "10.42.0.1"
+                }
+            }
+        }
+
+      [32m+[0m[0m memory {
+          [32m+[0m[0m dedicated      = 8192
+          [32m+[0m[0m floating       = 0
+          [32m+[0m[0m keep_hugepages = false
+          [32m+[0m[0m shared         = 0
+        }
+
+      [32m+[0m[0m network_device {
+          [32m+[0m[0m bridge      = "vmbr2"
+          [32m+[0m[0m enabled     = true
+          [32m+[0m[0m firewall    = false
+          [32m+[0m[0m mac_address = (known after apply)
+          [32m+[0m[0m model       = "virtio"
+          [32m+[0m[0m mtu         = 0
+          [32m+[0m[0m queues      = 0
+          [32m+[0m[0m rate_limit  = 0
+          [32m+[0m[0m vlan_id     = 0
+        }
+
+      [32m+[0m[0m operating_system {
+          [32m+[0m[0m type = "l26"
+        }
+
+      [32m+[0m[0m serial_device {
+          [32m+[0m[0m device = "socket"
+        }
+
+      [32m+[0m[0m vga (known after apply)
+    }
+
+[1m  # proxmox_virtual_environment_vm.worker1[0m will be created
+[0m  [32m+[0m[0m resource "proxmox_virtual_environment_vm" "worker1" {
+      [32m+[0m[0m acpi                                 = true
+      [32m+[0m[0m bios                                 = "seabios"
+      [32m+[0m[0m boot_order                           = (known after apply)
+      [32m+[0m[0m delete_unreferenced_disks_on_destroy = true
+      [32m+[0m[0m description                          = "MicroK8s Worker Node 1"
+      [32m+[0m[0m id                                   = (known after apply)
+      [32m+[0m[0m ipv4_addresses                       = (known after apply)
+      [32m+[0m[0m ipv6_addresses                       = (known after apply)
+      [32m+[0m[0m keyboard_layout                      = "en-us"
+      [32m+[0m[0m mac_addresses                        = (known after apply)
+      [32m+[0m[0m migrate                              = false
+      [32m+[0m[0m name                                 = "microk8s-worker1-10.42.88.121"
+      [32m+[0m[0m network_interface_names              = (known after apply)
+      [32m+[0m[0m node_name                            = "parallax"
+      [32m+[0m[0m on_boot                              = true
+      [32m+[0m[0m protection                           = false
+      [32m+[0m[0m purge_on_destroy                     = true
+      [32m+[0m[0m reboot                               = false
+      [32m+[0m[0m reboot_after_update                  = true
+      [32m+[0m[0m scsi_hardware                        = "virtio-scsi-pci"
+      [32m+[0m[0m started                              = true
+      [32m+[0m[0m stop_on_destroy                      = false
+      [32m+[0m[0m tablet_device                        = true
+      [32m+[0m[0m template                             = false
+      [32m+[0m[0m timeout_clone                        = 1800
+      [32m+[0m[0m timeout_create                       = 1800
+      [32m+[0m[0m timeout_migrate                      = 1800
+      [32m+[0m[0m timeout_move_disk                    = 1800
+      [32m+[0m[0m timeout_reboot                       = 1800
+      [32m+[0m[0m timeout_shutdown_vm                  = 1800
+      [32m+[0m[0m timeout_start_vm                     = 1800
+      [32m+[0m[0m timeout_stop_vm                      = 300
+      [32m+[0m[0m vm_id                                = 2121
+
+      [32m+[0m[0m agent {
+          [32m+[0m[0m enabled = true
+          [32m+[0m[0m timeout = "15m"
+          [32m+[0m[0m trim    = false
+          [32m+[0m[0m type    = "virtio"
+        }
+
+      [32m+[0m[0m cpu {
+          [32m+[0m[0m cores      = 4
+          [32m+[0m[0m hotplugged = 0
+          [32m+[0m[0m limit      = 0
+          [32m+[0m[0m numa       = false
+          [32m+[0m[0m sockets    = 1
+          [32m+[0m[0m type       = "host"
+          [32m+[0m[0m units      = (known after apply)
+        }
+
+      [32m+[0m[0m disk {
+          [32m+[0m[0m aio               = "io_uring"
+          [32m+[0m[0m backup            = true
+          [32m+[0m[0m cache             = "none"
+          [32m+[0m[0m datastore_id      = "local-zfs"
+          [32m+[0m[0m discard           = "on"
+          [32m+[0m[0m file_format       = (known after apply)
+          [32m+[0m[0m file_id           = (known after apply)
+          [32m+[0m[0m interface         = "scsi0"
+          [32m+[0m[0m iothread          = false
+          [32m+[0m[0m path_in_datastore = (known after apply)
+          [32m+[0m[0m replicate         = true
+          [32m+[0m[0m size              = 32
+          [32m+[0m[0m ssd               = true
+        }
+
+      [32m+[0m[0m initialization {
+          [32m+[0m[0m datastore_id         = "local-zfs"
+          [32m+[0m[0m file_format          = (known after apply)
+          [32m+[0m[0m meta_data_file_id    = (known after apply)
+          [32m+[0m[0m network_data_file_id = (known after apply)
+          [32m+[0m[0m type                 = (known after apply)
+          [32m+[0m[0m user_data_file_id    = (known after apply)
+          [32m+[0m[0m vendor_data_file_id  = (known after apply)
+
+          [32m+[0m[0m ip_config {
+              [32m+[0m[0m ipv4 {
+                  [32m+[0m[0m address = "10.42.88.121/16"
+                  [32m+[0m[0m gateway = "10.42.0.1"
+                }
+            }
+        }
+
+      [32m+[0m[0m memory {
+          [32m+[0m[0m dedicated      = 8192
+          [32m+[0m[0m floating       = 0
+          [32m+[0m[0m keep_hugepages = false
+          [32m+[0m[0m shared         = 0
+        }
+
+      [32m+[0m[0m network_device {
+          [32m+[0m[0m bridge      = "vmbr2"
+          [32m+[0m[0m enabled     = true
+          [32m+[0m[0m firewall    = false
+          [32m+[0m[0m mac_address = (known after apply)
+          [32m+[0m[0m model       = "virtio"
+          [32m+[0m[0m mtu         = 0
+          [32m+[0m[0m queues      = 0
+          [32m+[0m[0m rate_limit  = 0
+          [32m+[0m[0m vlan_id     = 0
+        }
+
+      [32m+[0m[0m operating_system {
+          [32m+[0m[0m type = "l26"
+        }
+
+      [32m+[0m[0m serial_device {
+          [32m+[0m[0m device = "socket"
+        }
+
+      [32m+[0m[0m vga (known after apply)
+    }
+
+[1m  # proxmox_virtual_environment_vm.worker2[0m will be created
+[0m  [32m+[0m[0m resource "proxmox_virtual_environment_vm" "worker2" {
+      [32m+[0m[0m acpi                                 = true
+      [32m+[0m[0m bios                                 = "seabios"
+      [32m+[0m[0m boot_order                           = (known after apply)
+      [32m+[0m[0m delete_unreferenced_disks_on_destroy = true
+      [32m+[0m[0m description                          = "MicroK8s Worker Node 2"
+      [32m+[0m[0m id                                   = (known after apply)
+      [32m+[0m[0m ipv4_addresses                       = (known after apply)
+      [32m+[0m[0m ipv6_addresses                       = (known after apply)
+      [32m+[0m[0m keyboard_layout                      = "en-us"
+      [32m+[0m[0m mac_addresses                        = (known after apply)
+      [32m+[0m[0m migrate                              = false
+      [32m+[0m[0m name                                 = "microk8s-worker2-10.42.88.122"
+      [32m+[0m[0m network_interface_names              = (known after apply)
+      [32m+[0m[0m node_name                            = "parallax"
+      [32m+[0m[0m on_boot                              = true
+      [32m+[0m[0m protection                           = false
+      [32m+[0m[0m purge_on_destroy                     = true
+      [32m+[0m[0m reboot                               = false
+      [32m+[0m[0m reboot_after_update                  = true
+      [32m+[0m[0m scsi_hardware                        = "virtio-scsi-pci"
+      [32m+[0m[0m started                              = true
+      [32m+[0m[0m stop_on_destroy                      = false
+      [32m+[0m[0m tablet_device                        = true
+      [32m+[0m[0m template                             = false
+      [32m+[0m[0m timeout_clone                        = 1800
+      [32m+[0m[0m timeout_create                       = 1800
+      [32m+[0m[0m timeout_migrate                      = 1800
+      [32m+[0m[0m timeout_move_disk                    = 1800
+      [32m+[0m[0m timeout_reboot                       = 1800
+      [32m+[0m[0m timeout_shutdown_vm                  = 1800
+      [32m+[0m[0m timeout_start_vm                     = 1800
+      [32m+[0m[0m timeout_stop_vm                      = 300
+      [32m+[0m[0m vm_id                                = 2122
+
+      [32m+[0m[0m agent {
+          [32m+[0m[0m enabled = true
+          [32m+[0m[0m timeout = "15m"
+          [32m+[0m[0m trim    = false
+          [32m+[0m[0m type    = "virtio"
+        }
+
+      [32m+[0m[0m cpu {
+          [32m+[0m[0m cores      = 4
+          [32m+[0m[0m hotplugged = 0
+          [32m+[0m[0m limit      = 0
+          [32m+[0m[0m numa       = false
+          [32m+[0m[0m sockets    = 1
+          [32m+[0m[0m type       = "host"
+          [32m+[0m[0m units      = (known after apply)
+        }
+
+      [32m+[0m[0m disk {
+          [32m+[0m[0m aio               = "io_uring"
+          [32m+[0m[0m backup            = true
+          [32m+[0m[0m cache             = "none"
+          [32m+[0m[0m datastore_id      = "local-zfs"
+          [32m+[0m[0m discard           = "on"
+          [32m+[0m[0m file_format       = (known after apply)
+          [32m+[0m[0m file_id           = (known after apply)
+          [32m+[0m[0m interface         = "scsi0"
+          [32m+[0m[0m iothread          = false
+          [32m+[0m[0m path_in_datastore = (known after apply)
+          [32m+[0m[0m replicate         = true
+          [32m+[0m[0m size              = 32
+          [32m+[0m[0m ssd               = true
+        }
+
+      [32m+[0m[0m initialization {
+          [32m+[0m[0m datastore_id         = "local-zfs"
+          [32m+[0m[0m file_format          = (known after apply)
+          [32m+[0m[0m meta_data_file_id    = (known after apply)
+          [32m+[0m[0m network_data_file_id = (known after apply)
+          [32m+[0m[0m type                 = (known after apply)
+          [32m+[0m[0m user_data_file_id    = (known after apply)
+          [32m+[0m[0m vendor_data_file_id  = (known after apply)
+
+          [32m+[0m[0m ip_config {
+              [32m+[0m[0m ipv4 {
+                  [32m+[0m[0m address = "10.42.88.122/16"
+                  [32m+[0m[0m gateway = "10.42.0.1"
+                }
+            }
+        }
+
+      [32m+[0m[0m memory {
+          [32m+[0m[0m dedicated      = 8192
+          [32m+[0m[0m floating       = 0
+          [32m+[0m[0m keep_hugepages = false
+          [32m+[0m[0m shared         = 0
+        }
+
+      [32m+[0m[0m network_device {
+          [32m+[0m[0m bridge      = "vmbr2"
+          [32m+[0m[0m enabled     = true
+          [32m+[0m[0m firewall    = false
+          [32m+[0m[0m mac_address = (known after apply)
+          [32m+[0m[0m model       = "virtio"
+          [32m+[0m[0m mtu         = 0
+          [32m+[0m[0m queues      = 0
+          [32m+[0m[0m rate_limit  = 0
+          [32m+[0m[0m vlan_id     = 0
+        }
+
+      [32m+[0m[0m operating_system {
+          [32m+[0m[0m type = "l26"
+        }
+
+      [32m+[0m[0m serial_device {
+          [32m+[0m[0m device = "socket"
+        }
+
+      [32m+[0m[0m vga (known after apply)
+    }
+
+[1mPlan:[0m [0m11 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  [32m+[0m[0m cluster_info    = <<-EOT
+        ═══════════════════════════════════════════════════════════════════════
+        Infrastructure Deployed Successfully!
+        ═══════════════════════════════════════════════════════════════════════
+            
+        STANDALONE SERVERS:
+        ├─ prom1: 10.42.88.1 (VMID: 2101)
+        └─ prom2: 10.42.88.2 (VMID: 2102)
+            
+        MICROK8S CLUSTER NODES:
+        ├─ Controller: 10.42.88.120 (VMID: 2120)
+        ├─ Worker 1:   10.42.88.121 (VMID: 2121)
+        └─ Worker 2:   10.42.88.122 (VMID: 2122)
+            
+        NEXT STEPS:
+            
+        1. Wait 2-3 minutes for cloud-init to complete on all VMs
+            
+        2. Test SSH connectivity:
+           cd ansible
+           ./test-connectivity.sh
+            
+        3. Install MicroK8s on cluster nodes:
+           ansible-playbook microk8s-cluster.yml
+           (This installs MicroK8s ONLY on controller and workers, NOT on prom1/prom2)
+            
+        TO ACCESS STANDALONE SERVERS:
+           ssh sa@10.42.88.1  # prom1
+           ssh sa@10.42.88.2  # prom2
+            
+        TO ACCESS MICROK8S CLUSTER:
+            
+        1. SSH to controller:
+           ssh sa@10.42.88.120
+            
+        2. View cluster status:
+           microk8s status
+           microk8s kubectl get nodes
+            
+        3. View all pods:
+           microk8s kubectl get pods --all-namespaces
+            
+        4. Access Dashboard:
+           See DASHBOARD-ACCESS.md for complete instructions
+            
+        5. Get kubeconfig for local kubectl:
+           microk8s config > kubeconfig
+           # Then copy to your local machine
+            
+        ENABLED SERVICES (on MicroK8s cluster):
+        ├─ Dashboard: Kubernetes Dashboard UI
+        ├─ DNS:       CoreDNS for cluster DNS
+        └─ Registry:  Local container registry (localhost:32000)
+            
+        ═══════════════════════════════════════════════════════════════════════
+    EOT
+  [32m+[0m[0m controller_ip   = "10.42.88.120/16"
+  [32m+[0m[0m controller_vmid = 2120
+  [32m+[0m[0m prom1_ip        = "10.42.88.1/16"
+  [32m+[0m[0m prom1_vmid      = 2101
+  [32m+[0m[0m prom2_ip        = "10.42.88.2/16"
+  [32m+[0m[0m prom2_vmid      = 2102
+  [32m+[0m[0m worker1_ip      = "10.42.88.121/16"
+  [32m+[0m[0m worker1_vmid    = 2121
+  [32m+[0m[0m worker2_ip      = "10.42.88.122/16"
+  [32m+[0m[0m worker2_vmid    = 2122
+[90m
+─────────────────────────────────────────────────────────────────────────────[0m
+
+Saved the plan to: tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "tfplan"
+[0;32m✅ Terraform plan completed[0m
+
+Applying Terraform configuration...
+Creating 5 VMs:
+  - prom1 (10.42.88.1) - 4 cores, 8GB RAM
+  - prom2 (10.42.88.2) - 4 cores, 8GB RAM
+  - controller (10.42.88.120) - 8 cores, 16GB RAM
+  - worker1 (10.42.88.121) - 4 cores, 8GB RAM
+  - worker2 (10.42.88.122) - 4 cores, 8GB RAM
+
+[0m[1mproxmox_virtual_environment_file.cloud_init_worker2: Creating...[0m[0m
+[0m[1mproxmox_virtual_environment_file.cloud_init_controller: Creating...[0m[0m
+[0m[1mproxmox_virtual_environment_file.cloud_init_prom2: Creating...[0m[0m
+[0m[1mproxmox_virtual_environment_file.cloud_init_worker1: Creating...[0m[0m
+[0m[1mproxmox_virtual_environment_file.cloud_init_prom1: Creating...[0m[0m
+[0m[1mproxmox_virtual_environment_download_file.ubuntu_cloud_image: Creating...[0m[0m
+[0m[1mproxmox_virtual_environment_file.cloud_init_worker2: Creation complete after 3s [id=local:snippets/cloud-init-worker2.yaml][0m
+[0m[1mproxmox_virtual_environment_file.cloud_init_worker1: Creation complete after 3s [id=local:snippets/cloud-init-worker1.yaml][0m
+[0m[1mproxmox_virtual_environment_file.cloud_init_controller: Creation complete after 3s [id=local:snippets/cloud-init-controller.yaml][0m
+[0m[1mproxmox_virtual_environment_file.cloud_init_prom2: Creation complete after 3s [id=local:snippets/cloud-init-prom2.yaml][0m
+[0m[1mproxmox_virtual_environment_file.cloud_init_prom1: Creation complete after 3s [id=local:snippets/cloud-init-prom1.yaml][0m
+[0m[1mproxmox_virtual_environment_download_file.ubuntu_cloud_image: Still creating... [00m10s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_download_file.ubuntu_cloud_image: Creation complete after 19s [id=local:iso/noble-server-cloudimg-amd64.img][0m
+[0m[1mproxmox_virtual_environment_vm.prom1: Creating...[0m[0m
+[0m[1mproxmox_virtual_environment_vm.controller: Creating...[0m[0m
+[0m[1mproxmox_virtual_environment_vm.prom2: Creating...[0m[0m
+[0m[1mproxmox_virtual_environment_vm.prom1: Still creating... [00m10s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.controller: Still creating... [00m10s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.prom2: Still creating... [00m10s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.prom2: Still creating... [00m20s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.controller: Still creating... [00m20s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.prom1: Still creating... [00m20s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.controller: Still creating... [00m30s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.prom1: Still creating... [00m30s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.prom2: Still creating... [00m30s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.prom2: Still creating... [00m40s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.prom1: Still creating... [00m40s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.controller: Still creating... [00m40s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.prom2: Still creating... [00m50s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.controller: Still creating... [00m50s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.prom1: Still creating... [00m50s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.controller: Still creating... [01m00s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.prom1: Still creating... [01m00s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.prom2: Still creating... [01m00s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.controller: Still creating... [01m10s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.prom2: Still creating... [01m10s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.prom1: Still creating... [01m10s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.controller: Still creating... [01m20s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.prom1: Still creating... [01m20s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.prom2: Still creating... [01m20s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.controller: Still creating... [01m30s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.prom2: Still creating... [01m30s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.prom1: Still creating... [01m30s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.prom1: Still creating... [01m40s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.prom2: Still creating... [01m40s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.controller: Still creating... [01m40s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.controller: Still creating... [01m50s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.prom2: Still creating... [01m50s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.prom1: Still creating... [01m50s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.prom1: Creation complete after 1m57s [id=2101][0m
+[0m[1mproxmox_virtual_environment_vm.prom2: Creation complete after 1m58s [id=2102][0m
+[0m[1mproxmox_virtual_environment_vm.controller: Creation complete after 2m0s [id=2120][0m
+[0m[1mproxmox_virtual_environment_vm.worker2: Creating...[0m[0m
+[0m[1mproxmox_virtual_environment_vm.worker1: Creating...[0m[0m
+[0m[1mproxmox_virtual_environment_vm.worker1: Still creating... [00m10s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.worker2: Still creating... [00m10s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.worker2: Still creating... [00m20s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.worker1: Still creating... [00m20s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.worker2: Still creating... [00m30s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.worker1: Still creating... [00m30s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.worker2: Still creating... [00m40s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.worker1: Still creating... [00m40s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.worker2: Still creating... [00m50s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.worker1: Still creating... [00m50s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.worker2: Still creating... [01m00s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.worker1: Still creating... [01m00s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.worker1: Still creating... [01m10s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.worker2: Still creating... [01m10s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.worker1: Still creating... [01m20s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.worker2: Still creating... [01m20s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.worker1: Still creating... [01m30s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.worker2: Still creating... [01m30s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.worker1: Still creating... [01m40s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.worker2: Still creating... [01m40s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.worker2: Still creating... [01m50s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.worker1: Still creating... [01m50s elapsed][0m[0m
+[0m[1mproxmox_virtual_environment_vm.worker1: Creation complete after 1m50s [id=2121][0m
+[0m[1mproxmox_virtual_environment_vm.worker2: Creation complete after 1m53s [id=2122][0m
+[0m[1m[32m
+Apply complete! Resources: 11 added, 0 changed, 0 destroyed.[0m
+[0m[1m[32m
+Outputs:
+
+[0mcluster_info = <<EOT
+    
+═══════════════════════════════════════════════════════════════════════
+Infrastructure Deployed Successfully!
+═══════════════════════════════════════════════════════════════════════
+    
+STANDALONE SERVERS:
+├─ prom1: 10.42.88.1 (VMID: 2101)
+└─ prom2: 10.42.88.2 (VMID: 2102)
+    
+MICROK8S CLUSTER NODES:
+├─ Controller: 10.42.88.120 (VMID: 2120)
+├─ Worker 1:   10.42.88.121 (VMID: 2121)
+└─ Worker 2:   10.42.88.122 (VMID: 2122)
+    
+NEXT STEPS:
+    
+1. Wait 2-3 minutes for cloud-init to complete on all VMs
+    
+2. Test SSH connectivity:
+   cd ansible
+   ./test-connectivity.sh
+    
+3. Install MicroK8s on cluster nodes:
+   ansible-playbook microk8s-cluster.yml
+   (This installs MicroK8s ONLY on controller and workers, NOT on prom1/prom2)
+    
+TO ACCESS STANDALONE SERVERS:
+   ssh sa@10.42.88.1  # prom1
+   ssh sa@10.42.88.2  # prom2
+    
+TO ACCESS MICROK8S CLUSTER:
+    
+1. SSH to controller:
+   ssh sa@10.42.88.120
+    
+2. View cluster status:
+   microk8s status
+   microk8s kubectl get nodes
+    
+3. View all pods:
+   microk8s kubectl get pods --all-namespaces
+    
+4. Access Dashboard:
+   See DASHBOARD-ACCESS.md for complete instructions
+    
+5. Get kubeconfig for local kubectl:
+   microk8s config > kubeconfig
+   # Then copy to your local machine
+    
+ENABLED SERVICES (on MicroK8s cluster):
+├─ Dashboard: Kubernetes Dashboard UI
+├─ DNS:       CoreDNS for cluster DNS
+└─ Registry:  Local container registry (localhost:32000)
+    
+═══════════════════════════════════════════════════════════════════════
+    
+
+EOT
+controller_ip = "10.42.88.120/16"
+controller_vmid = 2120
+prom1_ip = "10.42.88.1/16"
+prom1_vmid = 2101
+prom2_ip = "10.42.88.2/16"
+prom2_vmid = 2102
+worker1_ip = "10.42.88.121/16"
+worker1_vmid = 2121
+worker2_ip = "10.42.88.122/16"
+worker2_vmid = 2122
+[0;32m✅ VMs created successfully![0m
+
+
+[0;34m════════════════════════════════════════════════════════════[0m
+[0;34mWaiting for Cloud-Init to Complete[0m
+[0;34m════════════════════════════════════════════════════════════[0m
+
+Clearing old SSH host keys...
+# Host 10.42.88.1 found: line 250
+# Host 10.42.88.1 found: line 251
+# Host 10.42.88.1 found: line 252
+/home/dpro/.ssh/known_hosts updated.
+Original contents retained as /home/dpro/.ssh/known_hosts.old
+# Host 10.42.88.2 found: line 250
+# Host 10.42.88.2 found: line 251
+# Host 10.42.88.2 found: line 252
+/home/dpro/.ssh/known_hosts updated.
+Original contents retained as /home/dpro/.ssh/known_hosts.old
+# Host 10.42.88.120 found: line 250
+# Host 10.42.88.120 found: line 251
+# Host 10.42.88.120 found: line 252
+/home/dpro/.ssh/known_hosts updated.
+Original contents retained as /home/dpro/.ssh/known_hosts.old
+# Host 10.42.88.121 found: line 251
+# Host 10.42.88.121 found: line 254
+# Host 10.42.88.121 found: line 255
+/home/dpro/.ssh/known_hosts updated.
+Original contents retained as /home/dpro/.ssh/known_hosts.old
+# Host 10.42.88.122 found: line 250
+# Host 10.42.88.122 found: line 251
+# Host 10.42.88.122 found: line 252
+/home/dpro/.ssh/known_hosts updated.
+Original contents retained as /home/dpro/.ssh/known_hosts.old
+[0;32m✅ SSH host keys cleared[0m
+
+Checking if cloud-init has completed...
+[0;32m✅ SSH available on controller![0m
+
+Waiting for cloud-init to fully complete on all VMs...
+[0;32m✅ Cloud-init completed on 10.42.88.1 (status: disabled)[0m
+[0;32m✅ Cloud-init completed on 10.42.88.2 (status: disabled)[0m
+[0;32m✅ Cloud-init completed on 10.42.88.120 (status: disabled)[0m
+[0;32m✅ Cloud-init completed on 10.42.88.121 (status: disabled)[0m
+[0;32m✅ Cloud-init completed on 10.42.88.122 (status: disabled)[0m
+
+[0;32m✅ All VMs ready - cloud-init fully completed[0m
+
+
+[0;34m════════════════════════════════════════════════════════════[0m
+[0;34mTesting SSH Connectivity[0m
+[0;34m════════════════════════════════════════════════════════════[0m
+
+Testing SSH to all 5 servers...
+Testing SSH connectivity to all servers...
+
+Standalone Servers:
+  prom1           (10.42.88.1) ✅ OK
+  prom2           (10.42.88.2) ✅ OK
+
+MicroK8s Cluster:
+  controller      (10.42.88.120) ✅ OK
+  worker1         (10.42.88.121) ✅ OK
+  worker2         (10.42.88.122) ✅ OK
+
+✅ All nodes are accessible!
+
+Ready to run:
+  - For MicroK8s cluster: ansible-playbook microk8s-cluster.yml
+  - For all servers: ansible all -m ping
+[0;32m✅ All servers are reachable via SSH[0m
+
+
+[0;34m════════════════════════════════════════════════════════════[0m
+[0;34mPhase 2: Installing MicroK8s with Ansible[0m
+[0;34m════════════════════════════════════════════════════════════[0m
+
+Installing MicroK8s 1.34 on cluster nodes...
+This will take approximately 3-5 minutes.
+
+
+PLAY [Install MicroK8s on all MicroK8s nodes] **********************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [k8s-worker2]
+ok: [k8s-controller]
+ok: [k8s-worker1]
+
+TASK [Update apt cache] ********************************************************
+ok: [k8s-worker1]
+ok: [k8s-worker2]
+ok: [k8s-controller]
+
+TASK [Install snapd] ***********************************************************
+ok: [k8s-worker1]
+ok: [k8s-worker2]
+ok: [k8s-controller]
+
+TASK [Install MicroK8s] ********************************************************
+changed: [k8s-worker1]
+changed: [k8s-controller]
+changed: [k8s-worker2]
+
+TASK [Add user to microk8s group] **********************************************
+changed: [k8s-worker2]
+changed: [k8s-controller]
+changed: [k8s-worker1]
+
+TASK [Reset SSH connection to apply group membership] **************************
+
+TASK [Reset SSH connection to apply group membership] **************************
+
+TASK [Reset SSH connection to apply group membership] **************************
+
+TASK [Wait for MicroK8s to be ready (may take 5-10 min on small VMs)] **********
+ASYNC POLL on k8s-worker2: jid=j728332412920.6107 started=1 finished=0
+ASYNC POLL on k8s-controller: jid=j517467245081.6479 started=1 finished=0
+ASYNC POLL on k8s-worker1: jid=j182271158941.6146 started=1 finished=0
+ASYNC POLL on k8s-worker2: jid=j728332412920.6107 started=1 finished=0
+ASYNC POLL on k8s-controller: jid=j517467245081.6479 started=1 finished=0
+ASYNC OK on k8s-worker1: jid=j182271158941.6146
+ok: [k8s-worker1]
+ASYNC OK on k8s-worker2: jid=j728332412920.6107
+ok: [k8s-worker2]
+ASYNC OK on k8s-controller: jid=j517467245081.6479
+ok: [k8s-controller]
+
+TASK [Handle timeout gracefully] ***********************************************
+skipping: [k8s-controller]
+skipping: [k8s-worker1]
+skipping: [k8s-worker2]
+
+TASK [Create .kube directory] **************************************************
+changed: [k8s-worker2]
+changed: [k8s-controller]
+changed: [k8s-worker1]
+
+TASK [Add kubectl aliases to .bashrc] ******************************************
+changed: [k8s-worker2] => (item=alias kubectl='microk8s kubectl')
+changed: [k8s-worker1] => (item=alias kubectl='microk8s kubectl')
+changed: [k8s-controller] => (item=alias kubectl='microk8s kubectl')
+changed: [k8s-worker2] => (item=alias k='microk8s kubectl')
+changed: [k8s-controller] => (item=alias k='microk8s kubectl')
+changed: [k8s-worker1] => (item=alias k='microk8s kubectl')
+
+PLAY [Configure MicroK8s Controller] *******************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [k8s-controller]
+
+TASK [Enable MicroK8s addons] **************************************************
+ok: [k8s-controller] => (item=dns)
+changed: [k8s-controller] => (item=registry)
+
+TASK [Wait for addons to be ready] *********************************************
+ok: [k8s-controller]
+
+TASK [Generate join token] *****************************************************
+ok: [k8s-controller]
+
+TASK [Extract join command] ****************************************************
+ok: [k8s-controller]
+
+TASK [Display join command] ****************************************************
+ok: [k8s-controller] => {
+    "msg": "Join command: microk8s join 10.42.88.120:25000/aab025cd0512e65597f59c84d21a0093/120533fb91a6"
+}
+
+PLAY [Join workers to cluster] *************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [k8s-worker1]
+
+TASK [Get join command from controller] ****************************************
+ok: [k8s-worker1]
+
+TASK [Join worker to cluster] **************************************************
+changed: [k8s-worker1]
+
+TASK [Wait 30 seconds for worker to initialize] ********************************
+Pausing for 30 seconds
+(ctrl+C then 'C' = continue early, ctrl+C then 'A' = abort)
+ok: [k8s-worker1]
+
+TASK [Wait for worker to be ready] *********************************************
+ok: [k8s-worker1]
+
+PLAY [Join workers to cluster] *************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [k8s-worker2]
+
+TASK [Get join command from controller] ****************************************
+ok: [k8s-worker2]
+
+TASK [Join worker to cluster] **************************************************
+changed: [k8s-worker2]
+
+TASK [Wait 30 seconds for worker to initialize] ********************************
+Pausing for 30 seconds
+(ctrl+C then 'C' = continue early, ctrl+C then 'A' = abort)
+ok: [k8s-worker2]
+
+TASK [Wait for worker to be ready] *********************************************
+ok: [k8s-worker2]
+
+PLAY [Verify cluster formation] ************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [k8s-controller]
+
+TASK [Get cluster nodes] *******************************************************
+ok: [k8s-controller]
+
+TASK [Display cluster nodes] ***************************************************
+ok: [k8s-controller] => {
+    "msg": [
+        "NAME         STATUS   ROLES    AGE     VERSION",
+        "controller   Ready    <none>   3m40s   v1.34.6",
+        "worker1      Ready    <none>   90s     v1.34.6",
+        "worker2      Ready    <none>   26s     v1.34.6"
+    ]
+}
+
+TASK [Check all nodes are Ready] ***********************************************
+ok: [k8s-controller]
+
+TASK [Display success message] *************************************************
+ok: [k8s-controller] => {
+    "msg": "✅ MicroK8s cluster is ready with 3 nodes!"
+}
+
+PLAY RECAP *********************************************************************
+k8s-controller             : ok=19   changed=5    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+k8s-worker1                : ok=13   changed=5    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+k8s-worker2                : ok=13   changed=5    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+
+
+[0;32m✅ MicroK8s cluster deployed successfully![0m
+
+
+[0;34m════════════════════════════════════════════════════════════[0m
+[0;34mDeployment Complete![0m
+[0;34m════════════════════════════════════════════════════════════[0m
+
+[0;32m╔════════════════════════════════════════════════════════════╗[0m
+[0;32m║                  DEPLOYMENT SUCCESSFUL!                    ║[0m
+[0;32m╚════════════════════════════════════════════════════════════╝[0m
+
+📊 INFRASTRUCTURE SUMMARY
+
+Standalone Servers:
+  ├─ prom1:      ssh sa@10.42.88.1
+  └─ prom2:      ssh sa@10.42.88.2
+
+MicroK8s Cluster:
+  ├─ controller: ssh sa@10.42.88.120
+  ├─ worker1:    ssh sa@10.42.88.121
+  └─ worker2:    ssh sa@10.42.88.122
+
+🎯 NEXT STEPS
+
+1. Verify cluster status:
+   ssh sa@10.42.88.120
+   microk8s kubectl get nodes
+
+2. View all pods:
+   microk8s kubectl get pods -A
+
+3. Get kubeconfig:
+   microk8s config > ~/.kube/config
+
+📝 Log file saved: /home/dpro/code/git/virtualization/proxmox/proxmox-prometheus-k8s-terraform/logs/deploy-20260604-094856.log
+
+Deployment completed at: Thu Jun  4 09:58:53 AM EDT 2026
+
+
+[0;32m✅ All done! Enjoy your infrastructure! 🎉[0m
+

@@ -1,0 +1,928 @@
+
+[0;34m════════════════════════════════════════════════════════════[0m
+[0;34mInfrastructure Destruction Started[0m
+[0;34m════════════════════════════════════════════════════════════[0m
+
+Log file: ./logs/destroy-20260604-094824.log
+Timestamp: Thu Jun  4 09:48:24 AM EDT 2026
+
+
+[0;34m════════════════════════════════════════════════════════════[0m
+[0;34mInfrastructure to be Destroyed[0m
+[0;34m════════════════════════════════════════════════════════════[0m
+
+
+The following resources will be destroyed:
+
+Standalone Servers:
+  ├─ prom1 (10.42.88.1, VMID 2101)
+  └─ prom2 (10.42.88.2, VMID 2102)
+
+MicroK8s Cluster:
+  ├─ controller (10.42.88.120, VMID 2120)
+  ├─ worker1 (10.42.88.121, VMID 2121)
+  └─ worker2 (10.42.88.122, VMID 2122)
+
+Cloud-init snippets:
+  ├─ cloud-init-prom1.yaml
+  ├─ cloud-init-prom2.yaml
+  ├─ cloud-init-controller.yaml
+  ├─ cloud-init-worker1.yaml
+  └─ cloud-init-worker2.yaml
+
+Ubuntu cloud image (if not used by other VMs)
+
+[1;33m⚠️  ⚠️  THIS ACTION CANNOT BE UNDONE! ⚠️[0m
+
+
+[1;33m⚠️  Starting destruction in 5 seconds...[0m
+[1;33m⚠️  Press Ctrl+C to cancel![0m
+
+
+[0;34m════════════════════════════════════════════════════════════[0m
+[0;34mDestroying Infrastructure[0m
+[0;34m════════════════════════════════════════════════════════════[0m
+
+Running terraform destroy...
+
+[0m[1mproxmox_virtual_environment_download_file.ubuntu_cloud_image: Refreshing state... [id=local:iso/noble-server-cloudimg-amd64.img][0m
+[0m[1mproxmox_virtual_environment_file.cloud_init_worker2: Refreshing state... [id=local:snippets/cloud-init-worker2.yaml][0m
+[0m[1mproxmox_virtual_environment_file.cloud_init_prom2: Refreshing state... [id=local:snippets/cloud-init-prom2.yaml][0m
+[0m[1mproxmox_virtual_environment_file.cloud_init_prom1: Refreshing state... [id=local:snippets/cloud-init-prom1.yaml][0m
+[0m[1mproxmox_virtual_environment_file.cloud_init_worker1: Refreshing state... [id=local:snippets/cloud-init-worker1.yaml][0m
+[0m[1mproxmox_virtual_environment_file.cloud_init_controller: Refreshing state... [id=local:snippets/cloud-init-controller.yaml][0m
+[0m[1mproxmox_virtual_environment_vm.prom1: Refreshing state... [id=2101][0m
+[0m[1mproxmox_virtual_environment_vm.prom2: Refreshing state... [id=2102][0m
+[0m[1mproxmox_virtual_environment_vm.controller: Refreshing state... [id=2120][0m
+[0m[1mproxmox_virtual_environment_vm.worker2: Refreshing state... [id=2122][0m
+[0m[1mproxmox_virtual_environment_vm.worker1: Refreshing state... [id=2121][0m
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  [31m-[0m destroy[0m
+
+Terraform will perform the following actions:
+
+[1m  # proxmox_virtual_environment_download_file.ubuntu_cloud_image[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "proxmox_virtual_environment_download_file" "ubuntu_cloud_image" {
+      [31m-[0m[0m content_type        = "iso" [90m-> null[0m[0m
+      [31m-[0m[0m datastore_id        = "local" [90m-> null[0m[0m
+      [31m-[0m[0m file_name           = "noble-server-cloudimg-amd64.img" [90m-> null[0m[0m
+      [31m-[0m[0m id                  = "local:iso/noble-server-cloudimg-amd64.img" [90m-> null[0m[0m
+      [31m-[0m[0m node_name           = "parallax" [90m-> null[0m[0m
+      [31m-[0m[0m overwrite           = true [90m-> null[0m[0m
+      [31m-[0m[0m overwrite_unmanaged = true [90m-> null[0m[0m
+      [31m-[0m[0m size                = 626836992 [90m-> null[0m[0m
+      [31m-[0m[0m upload_timeout      = 600 [90m-> null[0m[0m
+      [31m-[0m[0m url                 = "https://cloud-images.ubuntu.com/noble/current/noble-server-cloudimg-amd64.img" [90m-> null[0m[0m
+      [31m-[0m[0m verify              = true [90m-> null[0m[0m
+    }
+
+[1m  # proxmox_virtual_environment_file.cloud_init_controller[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "proxmox_virtual_environment_file" "cloud_init_controller" {
+      [31m-[0m[0m content_type   = "snippets" [90m-> null[0m[0m
+      [31m-[0m[0m datastore_id   = "local" [90m-> null[0m[0m
+      [31m-[0m[0m file_name      = "cloud-init-controller.yaml" [90m-> null[0m[0m
+      [31m-[0m[0m id             = "local:snippets/cloud-init-controller.yaml" [90m-> null[0m[0m
+      [31m-[0m[0m node_name      = "parallax" [90m-> null[0m[0m
+      [31m-[0m[0m overwrite      = true [90m-> null[0m[0m
+      [31m-[0m[0m timeout_upload = 1800 [90m-> null[0m[0m
+
+      [31m-[0m[0m source_raw {
+          [31m-[0m[0m data      = (sensitive value) [90m-> null[0m[0m
+          [31m-[0m[0m file_name = "cloud-init-controller.yaml" [90m-> null[0m[0m
+          [31m-[0m[0m resize    = 0 [90m-> null[0m[0m
+        }
+    }
+
+[1m  # proxmox_virtual_environment_file.cloud_init_prom1[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "proxmox_virtual_environment_file" "cloud_init_prom1" {
+      [31m-[0m[0m content_type   = "snippets" [90m-> null[0m[0m
+      [31m-[0m[0m datastore_id   = "local" [90m-> null[0m[0m
+      [31m-[0m[0m file_name      = "cloud-init-prom1.yaml" [90m-> null[0m[0m
+      [31m-[0m[0m id             = "local:snippets/cloud-init-prom1.yaml" [90m-> null[0m[0m
+      [31m-[0m[0m node_name      = "parallax" [90m-> null[0m[0m
+      [31m-[0m[0m overwrite      = true [90m-> null[0m[0m
+      [31m-[0m[0m timeout_upload = 1800 [90m-> null[0m[0m
+
+      [31m-[0m[0m source_raw {
+          [31m-[0m[0m data      = (sensitive value) [90m-> null[0m[0m
+          [31m-[0m[0m file_name = "cloud-init-prom1.yaml" [90m-> null[0m[0m
+          [31m-[0m[0m resize    = 0 [90m-> null[0m[0m
+        }
+    }
+
+[1m  # proxmox_virtual_environment_file.cloud_init_prom2[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "proxmox_virtual_environment_file" "cloud_init_prom2" {
+      [31m-[0m[0m content_type   = "snippets" [90m-> null[0m[0m
+      [31m-[0m[0m datastore_id   = "local" [90m-> null[0m[0m
+      [31m-[0m[0m file_name      = "cloud-init-prom2.yaml" [90m-> null[0m[0m
+      [31m-[0m[0m id             = "local:snippets/cloud-init-prom2.yaml" [90m-> null[0m[0m
+      [31m-[0m[0m node_name      = "parallax" [90m-> null[0m[0m
+      [31m-[0m[0m overwrite      = true [90m-> null[0m[0m
+      [31m-[0m[0m timeout_upload = 1800 [90m-> null[0m[0m
+
+      [31m-[0m[0m source_raw {
+          [31m-[0m[0m data      = (sensitive value) [90m-> null[0m[0m
+          [31m-[0m[0m file_name = "cloud-init-prom2.yaml" [90m-> null[0m[0m
+          [31m-[0m[0m resize    = 0 [90m-> null[0m[0m
+        }
+    }
+
+[1m  # proxmox_virtual_environment_file.cloud_init_worker1[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "proxmox_virtual_environment_file" "cloud_init_worker1" {
+      [31m-[0m[0m content_type   = "snippets" [90m-> null[0m[0m
+      [31m-[0m[0m datastore_id   = "local" [90m-> null[0m[0m
+      [31m-[0m[0m file_name      = "cloud-init-worker1.yaml" [90m-> null[0m[0m
+      [31m-[0m[0m id             = "local:snippets/cloud-init-worker1.yaml" [90m-> null[0m[0m
+      [31m-[0m[0m node_name      = "parallax" [90m-> null[0m[0m
+      [31m-[0m[0m overwrite      = true [90m-> null[0m[0m
+      [31m-[0m[0m timeout_upload = 1800 [90m-> null[0m[0m
+
+      [31m-[0m[0m source_raw {
+          [31m-[0m[0m data      = (sensitive value) [90m-> null[0m[0m
+          [31m-[0m[0m file_name = "cloud-init-worker1.yaml" [90m-> null[0m[0m
+          [31m-[0m[0m resize    = 0 [90m-> null[0m[0m
+        }
+    }
+
+[1m  # proxmox_virtual_environment_file.cloud_init_worker2[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "proxmox_virtual_environment_file" "cloud_init_worker2" {
+      [31m-[0m[0m content_type   = "snippets" [90m-> null[0m[0m
+      [31m-[0m[0m datastore_id   = "local" [90m-> null[0m[0m
+      [31m-[0m[0m file_name      = "cloud-init-worker2.yaml" [90m-> null[0m[0m
+      [31m-[0m[0m id             = "local:snippets/cloud-init-worker2.yaml" [90m-> null[0m[0m
+      [31m-[0m[0m node_name      = "parallax" [90m-> null[0m[0m
+      [31m-[0m[0m overwrite      = true [90m-> null[0m[0m
+      [31m-[0m[0m timeout_upload = 1800 [90m-> null[0m[0m
+
+      [31m-[0m[0m source_raw {
+          [31m-[0m[0m data      = (sensitive value) [90m-> null[0m[0m
+          [31m-[0m[0m file_name = "cloud-init-worker2.yaml" [90m-> null[0m[0m
+          [31m-[0m[0m resize    = 0 [90m-> null[0m[0m
+        }
+    }
+
+[1m  # proxmox_virtual_environment_vm.controller[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "proxmox_virtual_environment_vm" "controller" {
+      [31m-[0m[0m acpi                                 = true [90m-> null[0m[0m
+      [31m-[0m[0m bios                                 = "seabios" [90m-> null[0m[0m
+      [31m-[0m[0m boot_order                           = [
+          [31m-[0m[0m "scsi0",
+          [31m-[0m[0m "net0",
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m delete_unreferenced_disks_on_destroy = true [90m-> null[0m[0m
+      [31m-[0m[0m description                          = "MicroK8s Controller Node" [90m-> null[0m[0m
+      [31m-[0m[0m id                                   = "2120" [90m-> null[0m[0m
+      [31m-[0m[0m ipv4_addresses                       = [] [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_addresses                       = [] [90m-> null[0m[0m
+      [31m-[0m[0m keyboard_layout                      = "en-us" [90m-> null[0m[0m
+      [31m-[0m[0m mac_addresses                        = [
+          [31m-[0m[0m "BC:24:11:30:7C:4B",
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m migrate                              = false [90m-> null[0m[0m
+      [31m-[0m[0m name                                 = "microk8s-controller-10.42.88.120" [90m-> null[0m[0m
+      [31m-[0m[0m network_interface_names              = [] [90m-> null[0m[0m
+      [31m-[0m[0m node_name                            = "parallax" [90m-> null[0m[0m
+      [31m-[0m[0m on_boot                              = false [90m-> null[0m[0m
+      [31m-[0m[0m protection                           = false [90m-> null[0m[0m
+      [31m-[0m[0m purge_on_destroy                     = true [90m-> null[0m[0m
+      [31m-[0m[0m reboot                               = false [90m-> null[0m[0m
+      [31m-[0m[0m reboot_after_update                  = true [90m-> null[0m[0m
+      [31m-[0m[0m scsi_hardware                        = "virtio-scsi-pci" [90m-> null[0m[0m
+      [31m-[0m[0m started                              = false [90m-> null[0m[0m
+      [31m-[0m[0m stop_on_destroy                      = false [90m-> null[0m[0m
+      [31m-[0m[0m tablet_device                        = true [90m-> null[0m[0m
+      [31m-[0m[0m tags                                 = [] [90m-> null[0m[0m
+      [31m-[0m[0m template                             = false [90m-> null[0m[0m
+      [31m-[0m[0m timeout_clone                        = 1800 [90m-> null[0m[0m
+      [31m-[0m[0m timeout_create                       = 1800 [90m-> null[0m[0m
+      [31m-[0m[0m timeout_migrate                      = 1800 [90m-> null[0m[0m
+      [31m-[0m[0m timeout_move_disk                    = 1800 [90m-> null[0m[0m
+      [31m-[0m[0m timeout_reboot                       = 1800 [90m-> null[0m[0m
+      [31m-[0m[0m timeout_shutdown_vm                  = 1800 [90m-> null[0m[0m
+      [31m-[0m[0m timeout_start_vm                     = 1800 [90m-> null[0m[0m
+      [31m-[0m[0m timeout_stop_vm                      = 300 [90m-> null[0m[0m
+      [31m-[0m[0m vm_id                                = 2120 [90m-> null[0m[0m
+        [90m# (3 unchanged attributes hidden)[0m[0m
+
+      [31m-[0m[0m agent {
+          [31m-[0m[0m enabled = true [90m-> null[0m[0m
+          [31m-[0m[0m timeout = "15m" [90m-> null[0m[0m
+          [31m-[0m[0m trim    = false [90m-> null[0m[0m
+          [31m-[0m[0m type    = "virtio" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m cpu {
+          [31m-[0m[0m cores        = 8 [90m-> null[0m[0m
+          [31m-[0m[0m flags        = [] [90m-> null[0m[0m
+          [31m-[0m[0m hotplugged   = 0 [90m-> null[0m[0m
+          [31m-[0m[0m limit        = 0 [90m-> null[0m[0m
+          [31m-[0m[0m numa         = false [90m-> null[0m[0m
+          [31m-[0m[0m sockets      = 1 [90m-> null[0m[0m
+          [31m-[0m[0m type         = "host" [90m-> null[0m[0m
+          [31m-[0m[0m units        = 0 [90m-> null[0m[0m
+            [90m# (2 unchanged attributes hidden)[0m[0m
+        }
+
+      [31m-[0m[0m disk {
+          [31m-[0m[0m aio               = "io_uring" [90m-> null[0m[0m
+          [31m-[0m[0m backup            = true [90m-> null[0m[0m
+          [31m-[0m[0m cache             = "none" [90m-> null[0m[0m
+          [31m-[0m[0m datastore_id      = "local-zfs" [90m-> null[0m[0m
+          [31m-[0m[0m discard           = "on" [90m-> null[0m[0m
+          [31m-[0m[0m file_format       = "raw" [90m-> null[0m[0m
+          [31m-[0m[0m file_id           = "local:iso/noble-server-cloudimg-amd64.img" [90m-> null[0m[0m
+          [31m-[0m[0m interface         = "scsi0" [90m-> null[0m[0m
+          [31m-[0m[0m iothread          = false [90m-> null[0m[0m
+          [31m-[0m[0m path_in_datastore = "vm-2120-disk-0" [90m-> null[0m[0m
+          [31m-[0m[0m replicate         = true [90m-> null[0m[0m
+          [31m-[0m[0m size              = 32 [90m-> null[0m[0m
+          [31m-[0m[0m ssd               = true [90m-> null[0m[0m
+            [90m# (2 unchanged attributes hidden)[0m[0m
+        }
+
+      [31m-[0m[0m initialization {
+          [31m-[0m[0m datastore_id         = "local-zfs" [90m-> null[0m[0m
+          [31m-[0m[0m interface            = "ide2" [90m-> null[0m[0m
+          [31m-[0m[0m user_data_file_id    = "local:snippets/cloud-init-controller.yaml" [90m-> null[0m[0m
+            [90m# (5 unchanged attributes hidden)[0m[0m
+
+          [31m-[0m[0m ip_config {
+              [31m-[0m[0m ipv4 {
+                  [31m-[0m[0m address = "10.42.88.120/16" [90m-> null[0m[0m
+                  [31m-[0m[0m gateway = "10.42.0.1" [90m-> null[0m[0m
+                }
+            }
+        }
+
+      [31m-[0m[0m memory {
+          [31m-[0m[0m dedicated      = 16384 [90m-> null[0m[0m
+          [31m-[0m[0m floating       = 0 [90m-> null[0m[0m
+          [31m-[0m[0m keep_hugepages = false [90m-> null[0m[0m
+          [31m-[0m[0m shared         = 0 [90m-> null[0m[0m
+            [90m# (1 unchanged attribute hidden)[0m[0m
+        }
+
+      [31m-[0m[0m network_device {
+          [31m-[0m[0m bridge       = "vmbr2" [90m-> null[0m[0m
+          [31m-[0m[0m disconnected = false [90m-> null[0m[0m
+          [31m-[0m[0m enabled      = true [90m-> null[0m[0m
+          [31m-[0m[0m firewall     = false [90m-> null[0m[0m
+          [31m-[0m[0m mac_address  = "BC:24:11:30:7C:4B" [90m-> null[0m[0m
+          [31m-[0m[0m model        = "virtio" [90m-> null[0m[0m
+          [31m-[0m[0m mtu          = 0 [90m-> null[0m[0m
+          [31m-[0m[0m queues       = 0 [90m-> null[0m[0m
+          [31m-[0m[0m rate_limit   = 0 [90m-> null[0m[0m
+          [31m-[0m[0m vlan_id      = 0 [90m-> null[0m[0m
+            [90m# (1 unchanged attribute hidden)[0m[0m
+        }
+
+      [31m-[0m[0m operating_system {
+          [31m-[0m[0m type = "l26" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m serial_device {
+          [31m-[0m[0m device = "socket" [90m-> null[0m[0m
+        }
+    }
+
+[1m  # proxmox_virtual_environment_vm.prom1[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "proxmox_virtual_environment_vm" "prom1" {
+      [31m-[0m[0m acpi                                 = true [90m-> null[0m[0m
+      [31m-[0m[0m bios                                 = "seabios" [90m-> null[0m[0m
+      [31m-[0m[0m boot_order                           = [
+          [31m-[0m[0m "scsi0",
+          [31m-[0m[0m "net0",
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m delete_unreferenced_disks_on_destroy = true [90m-> null[0m[0m
+      [31m-[0m[0m description                          = "Standalone Ubuntu Server - prom1" [90m-> null[0m[0m
+      [31m-[0m[0m id                                   = "2101" [90m-> null[0m[0m
+      [31m-[0m[0m ipv4_addresses                       = [] [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_addresses                       = [] [90m-> null[0m[0m
+      [31m-[0m[0m keyboard_layout                      = "en-us" [90m-> null[0m[0m
+      [31m-[0m[0m mac_addresses                        = [
+          [31m-[0m[0m "BC:24:11:E5:F5:62",
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m migrate                              = false [90m-> null[0m[0m
+      [31m-[0m[0m name                                 = "PROM1-10.42.88.1" [90m-> null[0m[0m
+      [31m-[0m[0m network_interface_names              = [] [90m-> null[0m[0m
+      [31m-[0m[0m node_name                            = "parallax" [90m-> null[0m[0m
+      [31m-[0m[0m on_boot                              = false [90m-> null[0m[0m
+      [31m-[0m[0m protection                           = false [90m-> null[0m[0m
+      [31m-[0m[0m purge_on_destroy                     = true [90m-> null[0m[0m
+      [31m-[0m[0m reboot                               = false [90m-> null[0m[0m
+      [31m-[0m[0m reboot_after_update                  = true [90m-> null[0m[0m
+      [31m-[0m[0m scsi_hardware                        = "virtio-scsi-pci" [90m-> null[0m[0m
+      [31m-[0m[0m started                              = false [90m-> null[0m[0m
+      [31m-[0m[0m stop_on_destroy                      = false [90m-> null[0m[0m
+      [31m-[0m[0m tablet_device                        = true [90m-> null[0m[0m
+      [31m-[0m[0m tags                                 = [] [90m-> null[0m[0m
+      [31m-[0m[0m template                             = false [90m-> null[0m[0m
+      [31m-[0m[0m timeout_clone                        = 1800 [90m-> null[0m[0m
+      [31m-[0m[0m timeout_create                       = 1800 [90m-> null[0m[0m
+      [31m-[0m[0m timeout_migrate                      = 1800 [90m-> null[0m[0m
+      [31m-[0m[0m timeout_move_disk                    = 1800 [90m-> null[0m[0m
+      [31m-[0m[0m timeout_reboot                       = 1800 [90m-> null[0m[0m
+      [31m-[0m[0m timeout_shutdown_vm                  = 1800 [90m-> null[0m[0m
+      [31m-[0m[0m timeout_start_vm                     = 1800 [90m-> null[0m[0m
+      [31m-[0m[0m timeout_stop_vm                      = 300 [90m-> null[0m[0m
+      [31m-[0m[0m vm_id                                = 2101 [90m-> null[0m[0m
+        [90m# (3 unchanged attributes hidden)[0m[0m
+
+      [31m-[0m[0m agent {
+          [31m-[0m[0m enabled = true [90m-> null[0m[0m
+          [31m-[0m[0m timeout = "15m" [90m-> null[0m[0m
+          [31m-[0m[0m trim    = false [90m-> null[0m[0m
+          [31m-[0m[0m type    = "virtio" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m cpu {
+          [31m-[0m[0m cores        = 4 [90m-> null[0m[0m
+          [31m-[0m[0m flags        = [] [90m-> null[0m[0m
+          [31m-[0m[0m hotplugged   = 0 [90m-> null[0m[0m
+          [31m-[0m[0m limit        = 0 [90m-> null[0m[0m
+          [31m-[0m[0m numa         = false [90m-> null[0m[0m
+          [31m-[0m[0m sockets      = 1 [90m-> null[0m[0m
+          [31m-[0m[0m type         = "host" [90m-> null[0m[0m
+          [31m-[0m[0m units        = 0 [90m-> null[0m[0m
+            [90m# (2 unchanged attributes hidden)[0m[0m
+        }
+
+      [31m-[0m[0m disk {
+          [31m-[0m[0m aio               = "io_uring" [90m-> null[0m[0m
+          [31m-[0m[0m backup            = true [90m-> null[0m[0m
+          [31m-[0m[0m cache             = "none" [90m-> null[0m[0m
+          [31m-[0m[0m datastore_id      = "local-zfs" [90m-> null[0m[0m
+          [31m-[0m[0m discard           = "on" [90m-> null[0m[0m
+          [31m-[0m[0m file_format       = "raw" [90m-> null[0m[0m
+          [31m-[0m[0m file_id           = "local:iso/noble-server-cloudimg-amd64.img" [90m-> null[0m[0m
+          [31m-[0m[0m interface         = "scsi0" [90m-> null[0m[0m
+          [31m-[0m[0m iothread          = false [90m-> null[0m[0m
+          [31m-[0m[0m path_in_datastore = "vm-2101-disk-0" [90m-> null[0m[0m
+          [31m-[0m[0m replicate         = true [90m-> null[0m[0m
+          [31m-[0m[0m size              = 32 [90m-> null[0m[0m
+          [31m-[0m[0m ssd               = true [90m-> null[0m[0m
+            [90m# (2 unchanged attributes hidden)[0m[0m
+        }
+
+      [31m-[0m[0m initialization {
+          [31m-[0m[0m datastore_id         = "local-zfs" [90m-> null[0m[0m
+          [31m-[0m[0m interface            = "ide2" [90m-> null[0m[0m
+          [31m-[0m[0m user_data_file_id    = "local:snippets/cloud-init-prom1.yaml" [90m-> null[0m[0m
+            [90m# (5 unchanged attributes hidden)[0m[0m
+
+          [31m-[0m[0m ip_config {
+              [31m-[0m[0m ipv4 {
+                  [31m-[0m[0m address = "10.42.88.1/16" [90m-> null[0m[0m
+                  [31m-[0m[0m gateway = "10.42.0.1" [90m-> null[0m[0m
+                }
+            }
+        }
+
+      [31m-[0m[0m memory {
+          [31m-[0m[0m dedicated      = 8192 [90m-> null[0m[0m
+          [31m-[0m[0m floating       = 0 [90m-> null[0m[0m
+          [31m-[0m[0m keep_hugepages = false [90m-> null[0m[0m
+          [31m-[0m[0m shared         = 0 [90m-> null[0m[0m
+            [90m# (1 unchanged attribute hidden)[0m[0m
+        }
+
+      [31m-[0m[0m network_device {
+          [31m-[0m[0m bridge       = "vmbr2" [90m-> null[0m[0m
+          [31m-[0m[0m disconnected = false [90m-> null[0m[0m
+          [31m-[0m[0m enabled      = true [90m-> null[0m[0m
+          [31m-[0m[0m firewall     = false [90m-> null[0m[0m
+          [31m-[0m[0m mac_address  = "BC:24:11:E5:F5:62" [90m-> null[0m[0m
+          [31m-[0m[0m model        = "virtio" [90m-> null[0m[0m
+          [31m-[0m[0m mtu          = 0 [90m-> null[0m[0m
+          [31m-[0m[0m queues       = 0 [90m-> null[0m[0m
+          [31m-[0m[0m rate_limit   = 0 [90m-> null[0m[0m
+          [31m-[0m[0m vlan_id      = 0 [90m-> null[0m[0m
+            [90m# (1 unchanged attribute hidden)[0m[0m
+        }
+
+      [31m-[0m[0m operating_system {
+          [31m-[0m[0m type = "l26" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m serial_device {
+          [31m-[0m[0m device = "socket" [90m-> null[0m[0m
+        }
+    }
+
+[1m  # proxmox_virtual_environment_vm.prom2[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "proxmox_virtual_environment_vm" "prom2" {
+      [31m-[0m[0m acpi                                 = true [90m-> null[0m[0m
+      [31m-[0m[0m bios                                 = "seabios" [90m-> null[0m[0m
+      [31m-[0m[0m boot_order                           = [
+          [31m-[0m[0m "scsi0",
+          [31m-[0m[0m "net0",
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m delete_unreferenced_disks_on_destroy = true [90m-> null[0m[0m
+      [31m-[0m[0m description                          = "Standalone Ubuntu Server - prom2" [90m-> null[0m[0m
+      [31m-[0m[0m id                                   = "2102" [90m-> null[0m[0m
+      [31m-[0m[0m ipv4_addresses                       = [] [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_addresses                       = [] [90m-> null[0m[0m
+      [31m-[0m[0m keyboard_layout                      = "en-us" [90m-> null[0m[0m
+      [31m-[0m[0m mac_addresses                        = [
+          [31m-[0m[0m "BC:24:11:2A:A4:B5",
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m migrate                              = false [90m-> null[0m[0m
+      [31m-[0m[0m name                                 = "PROM2-10.42.88.2" [90m-> null[0m[0m
+      [31m-[0m[0m network_interface_names              = [] [90m-> null[0m[0m
+      [31m-[0m[0m node_name                            = "parallax" [90m-> null[0m[0m
+      [31m-[0m[0m on_boot                              = false [90m-> null[0m[0m
+      [31m-[0m[0m protection                           = false [90m-> null[0m[0m
+      [31m-[0m[0m purge_on_destroy                     = true [90m-> null[0m[0m
+      [31m-[0m[0m reboot                               = false [90m-> null[0m[0m
+      [31m-[0m[0m reboot_after_update                  = true [90m-> null[0m[0m
+      [31m-[0m[0m scsi_hardware                        = "virtio-scsi-pci" [90m-> null[0m[0m
+      [31m-[0m[0m started                              = false [90m-> null[0m[0m
+      [31m-[0m[0m stop_on_destroy                      = false [90m-> null[0m[0m
+      [31m-[0m[0m tablet_device                        = true [90m-> null[0m[0m
+      [31m-[0m[0m tags                                 = [] [90m-> null[0m[0m
+      [31m-[0m[0m template                             = false [90m-> null[0m[0m
+      [31m-[0m[0m timeout_clone                        = 1800 [90m-> null[0m[0m
+      [31m-[0m[0m timeout_create                       = 1800 [90m-> null[0m[0m
+      [31m-[0m[0m timeout_migrate                      = 1800 [90m-> null[0m[0m
+      [31m-[0m[0m timeout_move_disk                    = 1800 [90m-> null[0m[0m
+      [31m-[0m[0m timeout_reboot                       = 1800 [90m-> null[0m[0m
+      [31m-[0m[0m timeout_shutdown_vm                  = 1800 [90m-> null[0m[0m
+      [31m-[0m[0m timeout_start_vm                     = 1800 [90m-> null[0m[0m
+      [31m-[0m[0m timeout_stop_vm                      = 300 [90m-> null[0m[0m
+      [31m-[0m[0m vm_id                                = 2102 [90m-> null[0m[0m
+        [90m# (3 unchanged attributes hidden)[0m[0m
+
+      [31m-[0m[0m agent {
+          [31m-[0m[0m enabled = true [90m-> null[0m[0m
+          [31m-[0m[0m timeout = "15m" [90m-> null[0m[0m
+          [31m-[0m[0m trim    = false [90m-> null[0m[0m
+          [31m-[0m[0m type    = "virtio" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m cpu {
+          [31m-[0m[0m cores        = 4 [90m-> null[0m[0m
+          [31m-[0m[0m flags        = [] [90m-> null[0m[0m
+          [31m-[0m[0m hotplugged   = 0 [90m-> null[0m[0m
+          [31m-[0m[0m limit        = 0 [90m-> null[0m[0m
+          [31m-[0m[0m numa         = false [90m-> null[0m[0m
+          [31m-[0m[0m sockets      = 1 [90m-> null[0m[0m
+          [31m-[0m[0m type         = "host" [90m-> null[0m[0m
+          [31m-[0m[0m units        = 0 [90m-> null[0m[0m
+            [90m# (2 unchanged attributes hidden)[0m[0m
+        }
+
+      [31m-[0m[0m disk {
+          [31m-[0m[0m aio               = "io_uring" [90m-> null[0m[0m
+          [31m-[0m[0m backup            = true [90m-> null[0m[0m
+          [31m-[0m[0m cache             = "none" [90m-> null[0m[0m
+          [31m-[0m[0m datastore_id      = "local-zfs" [90m-> null[0m[0m
+          [31m-[0m[0m discard           = "on" [90m-> null[0m[0m
+          [31m-[0m[0m file_format       = "raw" [90m-> null[0m[0m
+          [31m-[0m[0m file_id           = "local:iso/noble-server-cloudimg-amd64.img" [90m-> null[0m[0m
+          [31m-[0m[0m interface         = "scsi0" [90m-> null[0m[0m
+          [31m-[0m[0m iothread          = false [90m-> null[0m[0m
+          [31m-[0m[0m path_in_datastore = "vm-2102-disk-0" [90m-> null[0m[0m
+          [31m-[0m[0m replicate         = true [90m-> null[0m[0m
+          [31m-[0m[0m size              = 32 [90m-> null[0m[0m
+          [31m-[0m[0m ssd               = true [90m-> null[0m[0m
+            [90m# (2 unchanged attributes hidden)[0m[0m
+        }
+
+      [31m-[0m[0m initialization {
+          [31m-[0m[0m datastore_id         = "local-zfs" [90m-> null[0m[0m
+          [31m-[0m[0m interface            = "ide2" [90m-> null[0m[0m
+          [31m-[0m[0m user_data_file_id    = "local:snippets/cloud-init-prom2.yaml" [90m-> null[0m[0m
+            [90m# (5 unchanged attributes hidden)[0m[0m
+
+          [31m-[0m[0m ip_config {
+              [31m-[0m[0m ipv4 {
+                  [31m-[0m[0m address = "10.42.88.2/16" [90m-> null[0m[0m
+                  [31m-[0m[0m gateway = "10.42.0.1" [90m-> null[0m[0m
+                }
+            }
+        }
+
+      [31m-[0m[0m memory {
+          [31m-[0m[0m dedicated      = 8192 [90m-> null[0m[0m
+          [31m-[0m[0m floating       = 0 [90m-> null[0m[0m
+          [31m-[0m[0m keep_hugepages = false [90m-> null[0m[0m
+          [31m-[0m[0m shared         = 0 [90m-> null[0m[0m
+            [90m# (1 unchanged attribute hidden)[0m[0m
+        }
+
+      [31m-[0m[0m network_device {
+          [31m-[0m[0m bridge       = "vmbr2" [90m-> null[0m[0m
+          [31m-[0m[0m disconnected = false [90m-> null[0m[0m
+          [31m-[0m[0m enabled      = true [90m-> null[0m[0m
+          [31m-[0m[0m firewall     = false [90m-> null[0m[0m
+          [31m-[0m[0m mac_address  = "BC:24:11:2A:A4:B5" [90m-> null[0m[0m
+          [31m-[0m[0m model        = "virtio" [90m-> null[0m[0m
+          [31m-[0m[0m mtu          = 0 [90m-> null[0m[0m
+          [31m-[0m[0m queues       = 0 [90m-> null[0m[0m
+          [31m-[0m[0m rate_limit   = 0 [90m-> null[0m[0m
+          [31m-[0m[0m vlan_id      = 0 [90m-> null[0m[0m
+            [90m# (1 unchanged attribute hidden)[0m[0m
+        }
+
+      [31m-[0m[0m operating_system {
+          [31m-[0m[0m type = "l26" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m serial_device {
+          [31m-[0m[0m device = "socket" [90m-> null[0m[0m
+        }
+    }
+
+[1m  # proxmox_virtual_environment_vm.worker1[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "proxmox_virtual_environment_vm" "worker1" {
+      [31m-[0m[0m acpi                                 = true [90m-> null[0m[0m
+      [31m-[0m[0m bios                                 = "seabios" [90m-> null[0m[0m
+      [31m-[0m[0m boot_order                           = [
+          [31m-[0m[0m "scsi0",
+          [31m-[0m[0m "net0",
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m delete_unreferenced_disks_on_destroy = true [90m-> null[0m[0m
+      [31m-[0m[0m description                          = "MicroK8s Worker Node 1" [90m-> null[0m[0m
+      [31m-[0m[0m id                                   = "2121" [90m-> null[0m[0m
+      [31m-[0m[0m ipv4_addresses                       = [] [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_addresses                       = [] [90m-> null[0m[0m
+      [31m-[0m[0m keyboard_layout                      = "en-us" [90m-> null[0m[0m
+      [31m-[0m[0m mac_addresses                        = [
+          [31m-[0m[0m "BC:24:11:23:89:5A",
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m migrate                              = false [90m-> null[0m[0m
+      [31m-[0m[0m name                                 = "microk8s-worker1-10.42.88.121" [90m-> null[0m[0m
+      [31m-[0m[0m network_interface_names              = [] [90m-> null[0m[0m
+      [31m-[0m[0m node_name                            = "parallax" [90m-> null[0m[0m
+      [31m-[0m[0m on_boot                              = false [90m-> null[0m[0m
+      [31m-[0m[0m protection                           = false [90m-> null[0m[0m
+      [31m-[0m[0m purge_on_destroy                     = true [90m-> null[0m[0m
+      [31m-[0m[0m reboot                               = false [90m-> null[0m[0m
+      [31m-[0m[0m reboot_after_update                  = true [90m-> null[0m[0m
+      [31m-[0m[0m scsi_hardware                        = "virtio-scsi-pci" [90m-> null[0m[0m
+      [31m-[0m[0m started                              = false [90m-> null[0m[0m
+      [31m-[0m[0m stop_on_destroy                      = false [90m-> null[0m[0m
+      [31m-[0m[0m tablet_device                        = true [90m-> null[0m[0m
+      [31m-[0m[0m tags                                 = [] [90m-> null[0m[0m
+      [31m-[0m[0m template                             = false [90m-> null[0m[0m
+      [31m-[0m[0m timeout_clone                        = 1800 [90m-> null[0m[0m
+      [31m-[0m[0m timeout_create                       = 1800 [90m-> null[0m[0m
+      [31m-[0m[0m timeout_migrate                      = 1800 [90m-> null[0m[0m
+      [31m-[0m[0m timeout_move_disk                    = 1800 [90m-> null[0m[0m
+      [31m-[0m[0m timeout_reboot                       = 1800 [90m-> null[0m[0m
+      [31m-[0m[0m timeout_shutdown_vm                  = 1800 [90m-> null[0m[0m
+      [31m-[0m[0m timeout_start_vm                     = 1800 [90m-> null[0m[0m
+      [31m-[0m[0m timeout_stop_vm                      = 300 [90m-> null[0m[0m
+      [31m-[0m[0m vm_id                                = 2121 [90m-> null[0m[0m
+        [90m# (3 unchanged attributes hidden)[0m[0m
+
+      [31m-[0m[0m agent {
+          [31m-[0m[0m enabled = true [90m-> null[0m[0m
+          [31m-[0m[0m timeout = "15m" [90m-> null[0m[0m
+          [31m-[0m[0m trim    = false [90m-> null[0m[0m
+          [31m-[0m[0m type    = "virtio" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m cpu {
+          [31m-[0m[0m cores        = 4 [90m-> null[0m[0m
+          [31m-[0m[0m flags        = [] [90m-> null[0m[0m
+          [31m-[0m[0m hotplugged   = 0 [90m-> null[0m[0m
+          [31m-[0m[0m limit        = 0 [90m-> null[0m[0m
+          [31m-[0m[0m numa         = false [90m-> null[0m[0m
+          [31m-[0m[0m sockets      = 1 [90m-> null[0m[0m
+          [31m-[0m[0m type         = "host" [90m-> null[0m[0m
+          [31m-[0m[0m units        = 0 [90m-> null[0m[0m
+            [90m# (2 unchanged attributes hidden)[0m[0m
+        }
+
+      [31m-[0m[0m disk {
+          [31m-[0m[0m aio               = "io_uring" [90m-> null[0m[0m
+          [31m-[0m[0m backup            = true [90m-> null[0m[0m
+          [31m-[0m[0m cache             = "none" [90m-> null[0m[0m
+          [31m-[0m[0m datastore_id      = "local-zfs" [90m-> null[0m[0m
+          [31m-[0m[0m discard           = "on" [90m-> null[0m[0m
+          [31m-[0m[0m file_format       = "raw" [90m-> null[0m[0m
+          [31m-[0m[0m file_id           = "local:iso/noble-server-cloudimg-amd64.img" [90m-> null[0m[0m
+          [31m-[0m[0m interface         = "scsi0" [90m-> null[0m[0m
+          [31m-[0m[0m iothread          = false [90m-> null[0m[0m
+          [31m-[0m[0m path_in_datastore = "vm-2121-disk-0" [90m-> null[0m[0m
+          [31m-[0m[0m replicate         = true [90m-> null[0m[0m
+          [31m-[0m[0m size              = 32 [90m-> null[0m[0m
+          [31m-[0m[0m ssd               = true [90m-> null[0m[0m
+            [90m# (2 unchanged attributes hidden)[0m[0m
+        }
+
+      [31m-[0m[0m initialization {
+          [31m-[0m[0m datastore_id         = "local-zfs" [90m-> null[0m[0m
+          [31m-[0m[0m interface            = "ide2" [90m-> null[0m[0m
+          [31m-[0m[0m user_data_file_id    = "local:snippets/cloud-init-worker1.yaml" [90m-> null[0m[0m
+            [90m# (5 unchanged attributes hidden)[0m[0m
+
+          [31m-[0m[0m ip_config {
+              [31m-[0m[0m ipv4 {
+                  [31m-[0m[0m address = "10.42.88.121/16" [90m-> null[0m[0m
+                  [31m-[0m[0m gateway = "10.42.0.1" [90m-> null[0m[0m
+                }
+            }
+        }
+
+      [31m-[0m[0m memory {
+          [31m-[0m[0m dedicated      = 8192 [90m-> null[0m[0m
+          [31m-[0m[0m floating       = 0 [90m-> null[0m[0m
+          [31m-[0m[0m keep_hugepages = false [90m-> null[0m[0m
+          [31m-[0m[0m shared         = 0 [90m-> null[0m[0m
+            [90m# (1 unchanged attribute hidden)[0m[0m
+        }
+
+      [31m-[0m[0m network_device {
+          [31m-[0m[0m bridge       = "vmbr2" [90m-> null[0m[0m
+          [31m-[0m[0m disconnected = false [90m-> null[0m[0m
+          [31m-[0m[0m enabled      = true [90m-> null[0m[0m
+          [31m-[0m[0m firewall     = false [90m-> null[0m[0m
+          [31m-[0m[0m mac_address  = "BC:24:11:23:89:5A" [90m-> null[0m[0m
+          [31m-[0m[0m model        = "virtio" [90m-> null[0m[0m
+          [31m-[0m[0m mtu          = 0 [90m-> null[0m[0m
+          [31m-[0m[0m queues       = 0 [90m-> null[0m[0m
+          [31m-[0m[0m rate_limit   = 0 [90m-> null[0m[0m
+          [31m-[0m[0m vlan_id      = 0 [90m-> null[0m[0m
+            [90m# (1 unchanged attribute hidden)[0m[0m
+        }
+
+      [31m-[0m[0m operating_system {
+          [31m-[0m[0m type = "l26" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m serial_device {
+          [31m-[0m[0m device = "socket" [90m-> null[0m[0m
+        }
+    }
+
+[1m  # proxmox_virtual_environment_vm.worker2[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "proxmox_virtual_environment_vm" "worker2" {
+      [31m-[0m[0m acpi                                 = true [90m-> null[0m[0m
+      [31m-[0m[0m bios                                 = "seabios" [90m-> null[0m[0m
+      [31m-[0m[0m boot_order                           = [
+          [31m-[0m[0m "scsi0",
+          [31m-[0m[0m "net0",
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m delete_unreferenced_disks_on_destroy = true [90m-> null[0m[0m
+      [31m-[0m[0m description                          = "MicroK8s Worker Node 2" [90m-> null[0m[0m
+      [31m-[0m[0m id                                   = "2122" [90m-> null[0m[0m
+      [31m-[0m[0m ipv4_addresses                       = [] [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_addresses                       = [] [90m-> null[0m[0m
+      [31m-[0m[0m keyboard_layout                      = "en-us" [90m-> null[0m[0m
+      [31m-[0m[0m mac_addresses                        = [
+          [31m-[0m[0m "BC:24:11:C1:37:43",
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m migrate                              = false [90m-> null[0m[0m
+      [31m-[0m[0m name                                 = "microk8s-worker2-10.42.88.122" [90m-> null[0m[0m
+      [31m-[0m[0m network_interface_names              = [] [90m-> null[0m[0m
+      [31m-[0m[0m node_name                            = "parallax" [90m-> null[0m[0m
+      [31m-[0m[0m on_boot                              = false [90m-> null[0m[0m
+      [31m-[0m[0m protection                           = false [90m-> null[0m[0m
+      [31m-[0m[0m purge_on_destroy                     = true [90m-> null[0m[0m
+      [31m-[0m[0m reboot                               = false [90m-> null[0m[0m
+      [31m-[0m[0m reboot_after_update                  = true [90m-> null[0m[0m
+      [31m-[0m[0m scsi_hardware                        = "virtio-scsi-pci" [90m-> null[0m[0m
+      [31m-[0m[0m started                              = false [90m-> null[0m[0m
+      [31m-[0m[0m stop_on_destroy                      = false [90m-> null[0m[0m
+      [31m-[0m[0m tablet_device                        = true [90m-> null[0m[0m
+      [31m-[0m[0m tags                                 = [] [90m-> null[0m[0m
+      [31m-[0m[0m template                             = false [90m-> null[0m[0m
+      [31m-[0m[0m timeout_clone                        = 1800 [90m-> null[0m[0m
+      [31m-[0m[0m timeout_create                       = 1800 [90m-> null[0m[0m
+      [31m-[0m[0m timeout_migrate                      = 1800 [90m-> null[0m[0m
+      [31m-[0m[0m timeout_move_disk                    = 1800 [90m-> null[0m[0m
+      [31m-[0m[0m timeout_reboot                       = 1800 [90m-> null[0m[0m
+      [31m-[0m[0m timeout_shutdown_vm                  = 1800 [90m-> null[0m[0m
+      [31m-[0m[0m timeout_start_vm                     = 1800 [90m-> null[0m[0m
+      [31m-[0m[0m timeout_stop_vm                      = 300 [90m-> null[0m[0m
+      [31m-[0m[0m vm_id                                = 2122 [90m-> null[0m[0m
+        [90m# (3 unchanged attributes hidden)[0m[0m
+
+      [31m-[0m[0m agent {
+          [31m-[0m[0m enabled = true [90m-> null[0m[0m
+          [31m-[0m[0m timeout = "15m" [90m-> null[0m[0m
+          [31m-[0m[0m trim    = false [90m-> null[0m[0m
+          [31m-[0m[0m type    = "virtio" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m cpu {
+          [31m-[0m[0m cores        = 4 [90m-> null[0m[0m
+          [31m-[0m[0m flags        = [] [90m-> null[0m[0m
+          [31m-[0m[0m hotplugged   = 0 [90m-> null[0m[0m
+          [31m-[0m[0m limit        = 0 [90m-> null[0m[0m
+          [31m-[0m[0m numa         = false [90m-> null[0m[0m
+          [31m-[0m[0m sockets      = 1 [90m-> null[0m[0m
+          [31m-[0m[0m type         = "host" [90m-> null[0m[0m
+          [31m-[0m[0m units        = 0 [90m-> null[0m[0m
+            [90m# (2 unchanged attributes hidden)[0m[0m
+        }
+
+      [31m-[0m[0m disk {
+          [31m-[0m[0m aio               = "io_uring" [90m-> null[0m[0m
+          [31m-[0m[0m backup            = true [90m-> null[0m[0m
+          [31m-[0m[0m cache             = "none" [90m-> null[0m[0m
+          [31m-[0m[0m datastore_id      = "local-zfs" [90m-> null[0m[0m
+          [31m-[0m[0m discard           = "on" [90m-> null[0m[0m
+          [31m-[0m[0m file_format       = "raw" [90m-> null[0m[0m
+          [31m-[0m[0m file_id           = "local:iso/noble-server-cloudimg-amd64.img" [90m-> null[0m[0m
+          [31m-[0m[0m interface         = "scsi0" [90m-> null[0m[0m
+          [31m-[0m[0m iothread          = false [90m-> null[0m[0m
+          [31m-[0m[0m path_in_datastore = "vm-2122-disk-0" [90m-> null[0m[0m
+          [31m-[0m[0m replicate         = true [90m-> null[0m[0m
+          [31m-[0m[0m size              = 32 [90m-> null[0m[0m
+          [31m-[0m[0m ssd               = true [90m-> null[0m[0m
+            [90m# (2 unchanged attributes hidden)[0m[0m
+        }
+
+      [31m-[0m[0m initialization {
+          [31m-[0m[0m datastore_id         = "local-zfs" [90m-> null[0m[0m
+          [31m-[0m[0m interface            = "ide2" [90m-> null[0m[0m
+          [31m-[0m[0m user_data_file_id    = "local:snippets/cloud-init-worker2.yaml" [90m-> null[0m[0m
+            [90m# (5 unchanged attributes hidden)[0m[0m
+
+          [31m-[0m[0m ip_config {
+              [31m-[0m[0m ipv4 {
+                  [31m-[0m[0m address = "10.42.88.122/16" [90m-> null[0m[0m
+                  [31m-[0m[0m gateway = "10.42.0.1" [90m-> null[0m[0m
+                }
+            }
+        }
+
+      [31m-[0m[0m memory {
+          [31m-[0m[0m dedicated      = 8192 [90m-> null[0m[0m
+          [31m-[0m[0m floating       = 0 [90m-> null[0m[0m
+          [31m-[0m[0m keep_hugepages = false [90m-> null[0m[0m
+          [31m-[0m[0m shared         = 0 [90m-> null[0m[0m
+            [90m# (1 unchanged attribute hidden)[0m[0m
+        }
+
+      [31m-[0m[0m network_device {
+          [31m-[0m[0m bridge       = "vmbr2" [90m-> null[0m[0m
+          [31m-[0m[0m disconnected = false [90m-> null[0m[0m
+          [31m-[0m[0m enabled      = true [90m-> null[0m[0m
+          [31m-[0m[0m firewall     = false [90m-> null[0m[0m
+          [31m-[0m[0m mac_address  = "BC:24:11:C1:37:43" [90m-> null[0m[0m
+          [31m-[0m[0m model        = "virtio" [90m-> null[0m[0m
+          [31m-[0m[0m mtu          = 0 [90m-> null[0m[0m
+          [31m-[0m[0m queues       = 0 [90m-> null[0m[0m
+          [31m-[0m[0m rate_limit   = 0 [90m-> null[0m[0m
+          [31m-[0m[0m vlan_id      = 0 [90m-> null[0m[0m
+            [90m# (1 unchanged attribute hidden)[0m[0m
+        }
+
+      [31m-[0m[0m operating_system {
+          [31m-[0m[0m type = "l26" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m serial_device {
+          [31m-[0m[0m device = "socket" [90m-> null[0m[0m
+        }
+    }
+
+[1mPlan:[0m [0m0 to add, 0 to change, 11 to destroy.
+
+Changes to Outputs:
+  [31m-[0m[0m cluster_info    = <<-EOT
+        ═══════════════════════════════════════════════════════════════════════
+        Infrastructure Deployed Successfully!
+        ═══════════════════════════════════════════════════════════════════════
+            
+        STANDALONE SERVERS:
+        ├─ prom1: 10.42.88.1 (VMID: 2101)
+        └─ prom2: 10.42.88.2 (VMID: 2102)
+            
+        MICROK8S CLUSTER NODES:
+        ├─ Controller: 10.42.88.120 (VMID: 2120)
+        ├─ Worker 1:   10.42.88.121 (VMID: 2121)
+        └─ Worker 2:   10.42.88.122 (VMID: 2122)
+            
+        NEXT STEPS:
+            
+        1. Wait 2-3 minutes for cloud-init to complete on all VMs
+            
+        2. Test SSH connectivity:
+           cd ansible
+           ./test-connectivity.sh
+            
+        3. Install MicroK8s on cluster nodes:
+           ansible-playbook microk8s-cluster.yml
+           (This installs MicroK8s ONLY on controller and workers, NOT on prom1/prom2)
+            
+        TO ACCESS STANDALONE SERVERS:
+           ssh sa@10.42.88.1  # prom1
+           ssh sa@10.42.88.2  # prom2
+            
+        TO ACCESS MICROK8S CLUSTER:
+            
+        1. SSH to controller:
+           ssh sa@10.42.88.120
+            
+        2. View cluster status:
+           microk8s status
+           microk8s kubectl get nodes
+            
+        3. View all pods:
+           microk8s kubectl get pods --all-namespaces
+            
+        4. Access Dashboard:
+           See DASHBOARD-ACCESS.md for complete instructions
+            
+        5. Get kubeconfig for local kubectl:
+           microk8s config > kubeconfig
+           # Then copy to your local machine
+            
+        ENABLED SERVICES (on MicroK8s cluster):
+        ├─ Dashboard: Kubernetes Dashboard UI
+        ├─ DNS:       CoreDNS for cluster DNS
+        └─ Registry:  Local container registry (localhost:32000)
+            
+        ═══════════════════════════════════════════════════════════════════════
+    EOT [90m-> null[0m[0m
+  [31m-[0m[0m controller_ip   = "10.42.88.120/16" [90m-> null[0m[0m
+  [31m-[0m[0m controller_vmid = 2120 [90m-> null[0m[0m
+  [31m-[0m[0m prom1_ip        = "10.42.88.1/16" [90m-> null[0m[0m
+  [31m-[0m[0m prom1_vmid      = 2101 [90m-> null[0m[0m
+  [31m-[0m[0m prom2_ip        = "10.42.88.2/16" [90m-> null[0m[0m
+  [31m-[0m[0m prom2_vmid      = 2102 [90m-> null[0m[0m
+  [31m-[0m[0m worker1_ip      = "10.42.88.121/16" [90m-> null[0m[0m
+  [31m-[0m[0m worker1_vmid    = 2121 [90m-> null[0m[0m
+  [31m-[0m[0m worker2_ip      = "10.42.88.122/16" [90m-> null[0m[0m
+  [31m-[0m[0m worker2_vmid    = 2122 [90m-> null[0m[0m
+[0m[1mproxmox_virtual_environment_vm.worker2: Destroying... [id=2122][0m[0m
+[0m[1mproxmox_virtual_environment_vm.prom2: Destroying... [id=2102][0m[0m
+[0m[1mproxmox_virtual_environment_vm.prom1: Destroying... [id=2101][0m[0m
+[0m[1mproxmox_virtual_environment_vm.worker1: Destroying... [id=2121][0m[0m
+[0m[1mproxmox_virtual_environment_vm.prom2: Destruction complete after 5s[0m
+[0m[1mproxmox_virtual_environment_file.cloud_init_prom2: Destroying... [id=local:snippets/cloud-init-prom2.yaml][0m[0m
+[0m[1mproxmox_virtual_environment_file.cloud_init_prom2: Destruction complete after 0s[0m
+[0m[1mproxmox_virtual_environment_vm.prom1: Destruction complete after 6s[0m
+[0m[1mproxmox_virtual_environment_file.cloud_init_prom1: Destroying... [id=local:snippets/cloud-init-prom1.yaml][0m[0m
+[0m[1mproxmox_virtual_environment_file.cloud_init_prom1: Destruction complete after 0s[0m
+[0m[1mproxmox_virtual_environment_vm.worker2: Destruction complete after 7s[0m
+[0m[1mproxmox_virtual_environment_file.cloud_init_worker2: Destroying... [id=local:snippets/cloud-init-worker2.yaml][0m[0m
+[0m[1mproxmox_virtual_environment_file.cloud_init_worker2: Destruction complete after 0s[0m
+[0m[1mproxmox_virtual_environment_vm.worker1: Destruction complete after 8s[0m
+[0m[1mproxmox_virtual_environment_file.cloud_init_worker1: Destroying... [id=local:snippets/cloud-init-worker1.yaml][0m[0m
+[0m[1mproxmox_virtual_environment_vm.controller: Destroying... [id=2120][0m[0m
+[0m[1mproxmox_virtual_environment_file.cloud_init_worker1: Destruction complete after 0s[0m
+[0m[1mproxmox_virtual_environment_vm.controller: Destruction complete after 2s[0m
+[0m[1mproxmox_virtual_environment_download_file.ubuntu_cloud_image: Destroying... [id=local:iso/noble-server-cloudimg-amd64.img][0m[0m
+[0m[1mproxmox_virtual_environment_file.cloud_init_controller: Destroying... [id=local:snippets/cloud-init-controller.yaml][0m[0m
+[0m[1mproxmox_virtual_environment_file.cloud_init_controller: Destruction complete after 0s[0m
+[0m[1mproxmox_virtual_environment_download_file.ubuntu_cloud_image: Destruction complete after 0s[0m
+[0m[1m[32m
+Destroy complete! Resources: 11 destroyed.[0m
+
+[0;32m✅ Terraform destroy completed successfully![0m
+
+
+[0;34m════════════════════════════════════════════════════════════[0m
+[0;34mDestruction Summary[0m
+[0;34m════════════════════════════════════════════════════════════[0m
+
+Resources destroyed: 11
+
+[0;32m✅ prom1 VM destroyed[0m
+[0;32m✅ prom2 VM destroyed[0m
+[0;32m✅ controller VM destroyed[0m
+[0;32m✅ worker1 VM destroyed[0m
+[0;32m✅ worker2 VM destroyed[0m
+
+[0;32m✅ All VMs and associated resources have been destroyed.[0m
+
+
+[0;34m════════════════════════════════════════════════════════════[0m
+[0;34mDestruction Complete[0m
+[0;34m════════════════════════════════════════════════════════════[0m
+
+[0;32m╔════════════════════════════════════════════════════════════╗[0m
+[0;32m║            INFRASTRUCTURE DESTROYED SUCCESSFULLY           ║[0m
+[0;32m╚════════════════════════════════════════════════════════════╝[0m
+
+📊 CLEANUP SUMMARY
+
+✅ All VMs destroyed
+✅ Cloud-init snippets removed from Proxmox
+✅ Terraform state updated
+
+📝 REMAINING FILES (local)
+
+The following files are still present locally:
+  ├─ terraform.tfstate (history of destroyed resources)
+  ├─ terraform.tfstate.backup
+  ├─ .terraform/ directory
+  └─ Configuration files (main.tf, variables.tf, etc.)
+
+These files are safe to keep for future deployments.
+To completely clean up:
+  rm -rf .terraform/ terraform.tfstate*
+
+📝 Log file saved: ./logs/destroy-20260604-094824.log
+
+Destruction completed at: Thu Jun  4 09:48:44 AM EDT 2026
+
+[0;32m✅ Infrastructure successfully destroyed! 🗑️[0m
