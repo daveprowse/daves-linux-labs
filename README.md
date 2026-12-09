@@ -2,15 +2,9 @@
 
 Welcome to the official repository for **Dave's Linux Labs**. This repository contains the complete hands-on lab documents, guides, and companion shell scripts featured across the YouTube channel.
 
----
+New here? Consider starting with the following labs:
 
-## 🧭 Lab Directory
-
-Navigate through the available labs below. Clicking a directory link will instantly open the lab guide and expose its associated scripts.
-
-* 📁 **[20-linux-analysis-commands](./20-linux-analysis-commands/)** — Core Linux commands for system analysis and auditing.
-* 📁 **[How-I-use-tmux-in-Linux](./How-I-use-tmux-in-Linux/)** — Terminal multiplexing guide and automated workspace scripts.
-* 📁 **[Voice-Dictation-in-Linux-with-Vocalinux](./Voice-Dictation-in-Linux-with-Vocalinux/)** — Using Vocalinux to dictate into our Linux applications and Terminal.
+* 📁 **[20-linux-analysis-commands](./linux-commands/20-linux-analysis-commands/)** — Core Linux commands for system analysis and auditing.
 
 ---
 
