@@ -2,7 +2,10 @@
 
 
 ## *Working!!!*
+***This is a work in progress! Not all steps have been double-tested yet...***
 
+
+---
 A fully local, open-source AI assistant running on Linux with zero telemetry, containerized isolation, and fail-secure defaults.
 
 **Target:** Debian Sid, GNOME, Wayland, GTX 970 (4 GB VRAM)  
